@@ -1,0 +1,8 @@
+{
+  "name": "BRASA BURGER — E-Commerce Gastronómico",
+  "description": "Plataforma e-commerce gastronómica premium para hamburguesas a la parrilla en Perú, con personalización de pedidos, carrito, checkout demostrativo, panel administrativo y pantalla de cocina KDS. Desarrollado por HONKO Software.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
