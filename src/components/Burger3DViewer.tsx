@@ -406,7 +406,7 @@ export const Burger3DViewer: React.FC<Burger3DViewerProps> = ({ onOrderPreset })
     renderer.setPixelRatio(isSoftwareGl ? 1 : Math.min(window.devicePixelRatio || 1, 2));
     renderer.setSize(width, height);
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
-    renderer.toneMappingExposure = 1.08;
+    renderer.toneMappingExposure = 0.83;
     renderer.outputColorSpace = THREE.SRGBColorSpace;
     renderer.shadowMap.enabled = !isSoftwareGl;
     renderer.shadowMap.type = THREE.PCFSoftShadowMap;
@@ -446,7 +446,7 @@ export const Burger3DViewer: React.FC<Burger3DViewerProps> = ({ onOrderPreset })
     const hemi = new THREE.HemisphereLight(0x7c92ad, 0x160b07, 0.36);
     scene.add(hemi);
 
-    const keyLight = new THREE.DirectionalLight(0xffe4c4, 2.7);
+    const keyLight = new THREE.DirectionalLight(0xffe4c4, 1.8);
     keyLight.position.set(3.2, 4.9, 3.0);
     if (!isSoftwareGl) {
       keyLight.castShadow = true;
@@ -462,7 +462,7 @@ export const Burger3DViewer: React.FC<Burger3DViewerProps> = ({ onOrderPreset })
     }
     scene.add(keyLight);
 
-    const rimLight = new THREE.DirectionalLight(0xff7224, 2.75);
+    const rimLight = new THREE.DirectionalLight(0xff7224, 1.5);
     rimLight.position.set(-2.9, 2.5, -3.2);
     scene.add(rimLight);
 
@@ -476,7 +476,7 @@ export const Burger3DViewer: React.FC<Burger3DViewerProps> = ({ onOrderPreset })
 
     if (!isSoftwareGl) {
       RectAreaLightUniformsLib.init();
-      const softbox = new THREE.RectAreaLight(0xfff1de, 3.8, 2.8, 2.0);
+      const softbox = new THREE.RectAreaLight(0xfff1de, 1.9, 2.8, 2.0);
       softbox.position.set(1.75, 3.1, 2.0);
       softbox.lookAt(0, 0.38, 0);
       scene.add(softbox);
@@ -770,8 +770,8 @@ export const Burger3DViewer: React.FC<Burger3DViewerProps> = ({ onOrderPreset })
       roughnessMap: bunTex.roughnessMap,
       roughness: 0.78,
       metalness: 0.0,
-      clearcoat: 0.56,
-      clearcoatRoughness: 0.24,
+      clearcoat: 0.25,
+      clearcoatRoughness: 0.42,
     });
     disposables.push(bunMat);
 
@@ -827,14 +827,14 @@ export const Burger3DViewer: React.FC<Burger3DViewerProps> = ({ onOrderPreset })
     const beefMat = new THREE.MeshPhysicalMaterial({
       map: beefTex.map,
       normalMap: beefTex.normalMap,
-      normalScale: new THREE.Vector2(1.85, 1.85),
+      normalScale: new THREE.Vector2(0.85, 0.85),
       roughnessMap: beefTex.roughnessMap,
       roughness: 0.88,
       metalness: 0.02,
       clearcoat: 0.36,
       clearcoatRoughness: 0.2,
-      displacementScale: 0.065,
-      displacementBias: -0.032,
+      displacementScale: 0.035,
+      displacementBias: -0.017,
     });
     const chickenMat = new THREE.MeshPhysicalMaterial({
       map: chickenTex.map,
@@ -870,10 +870,10 @@ export const Burger3DViewer: React.FC<Burger3DViewerProps> = ({ onOrderPreset })
     // Continuous Draped Melted Cheddar Cheese
     const cheeseMat = new THREE.MeshPhysicalMaterial({
       color: 0xffb32c,
-      roughness: 0.16,
-      metalness: 0.01,
-      clearcoat: 0.92,
-      clearcoatRoughness: 0.1,
+      roughness: 0.38,
+      metalness: 0.0,
+      clearcoat: 0.35,
+      clearcoatRoughness: 0.32,
       sheen: 0.22,
       sheenColor: new THREE.Color(0xffe096),
     });
@@ -1218,7 +1218,7 @@ export const Burger3DViewer: React.FC<Burger3DViewerProps> = ({ onOrderPreset })
 
       // Living charcoal pulse & ember sparks
       const pulse = Math.sin(now * 0.0024) * 0.24 + Math.sin(now * 0.0051) * 0.1;
-      emberLight.intensity = 5.4 + pulse * 2.2;
+      emberLight.intensity = 2.8 + pulse * 1.1;
       charcoalMat.emissiveIntensity = 1.95 + pulse * 0.4;
 
       const spAttr = sparkGeo.attributes.position as THREE.BufferAttribute;
