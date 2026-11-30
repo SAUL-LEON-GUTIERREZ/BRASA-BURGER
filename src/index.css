@@ -48,3 +48,21 @@
   background-color: rgba(24, 24, 24, 0.2);
   border-radius: 9999px;
 }
+
+/* Cinematic storefront — scoped to home */
+.brasa-home { background: #141111; }
+.brasa-hero { background: radial-gradient(ellipse at 72% 65%, #51200e 0%, #21120d 38%, #100e0e 75%); }
+.brasa-hero-accent { display:block; color:#ffb33f; font-style:italic; }
+.brasa-hero-stage { min-width:0; position:relative; }
+.brasa-hero-stage > div { border-color:transparent; box-shadow:0 12px 45px #0005; }
+.brasa-daily-inner { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:12px; padding:8px 18px; border:1px solid #a64c20; border-radius:12px; color:#fff4e3; background:linear-gradient(105deg,#6d2814,#291713 55%,#191515); }
+.brasa-category { background:linear-gradient(145deg,#282421,#1c1919); border:1px solid #ffffff24; }
+.brasa-category:hover,.brasa-category:focus-visible { border-color:#ff651d; background:#402419; transform:translateY(-2px); }
+.brasa-category p:first-child,.brasa-categories h2,.brasa-popular h2 { color:#fff4e3; }
+.brasa-category p:nth-child(2) { color:#c7bcb3; }
+.brasa-popular > div:first-child a { color:#ffad55; }
+.brasa-home > section:not(.brasa-hero):not(.brasa-daily):not(.brasa-categories):not(.brasa-popular):not(:first-child) { background-color:#fff4e3; }
+.brasa-home > section:first-child { background:#1b1817; border-color:#ffffff20; }
+.brasa-home > section:first-child select,.brasa-home > section:first-child input { color:#fff4e3; background:#282321; border-color:#ffffff30; }
+.brasa-home > section:first-child select option { background:#282321; color:#fff4e3; }
+@media(max-width:640px) { .brasa-daily-inner { justify-content:flex-start; } .brasa-daily-inner img { display:none; } }
