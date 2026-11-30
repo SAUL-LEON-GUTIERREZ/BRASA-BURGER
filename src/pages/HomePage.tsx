@@ -242,7 +242,7 @@ export const HomePage: React.FC = () => {
                 className="font-extrabold tracking-tight text-white leading-[1.05]"
                 style={{ fontSize: 'clamp(2.25rem, 3.8vw, 3.45rem)', textWrap: 'balance' }}
               >
-                {heroBanner.title.includes("sabor peruano") ? <>{heroBanner.title.split("sabor peruano")[0]}<span className="brasa-hero-accent">sabor peruano.</span></> : heroBanner.title}
+                {heroBanner.title.includes("sabor peruano") ? <>{heroBanner.title.split("sabor peruano")[0]}<span className="brasa-hero-accent">{heroBanner.title.slice(heroBanner.title.indexOf("sabor peruano"))}</span></> : heroBanner.title}
               </h1>
               <p className="text-base text-[#FFF4E3]/80 max-w-xl leading-relaxed">
                 {heroBanner.subtitle}
