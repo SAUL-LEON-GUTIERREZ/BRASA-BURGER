@@ -278,3 +278,28 @@
 .brasa-promo-back{display:inline-block;margin-top:18px;color:#ffb15e;font-size:14px;font-weight:700}
 @media(max-width:850px){.brasa-promo-grid,.brasa-coupon-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.brasa-promotions{padding-bottom:80px}}
 @media(max-width:600px){.brasa-promotions-heading{align-items:flex-start;flex-direction:column}.brasa-promo-grid,.brasa-coupon-grid{grid-template-columns:1fr}}
+
+/* Compact promotions only: no full catalog or oversized product cards. */
+.brasa-promotions-heading {padding:10px 0;gap:12px;border-bottom:1px solid #ffffff15;background:none}
+.brasa-promo-title {display:flex;align-items:center;gap:10px;color:#ff8529}
+.brasa-promotions-heading h1 {font-size:clamp(24px,2vw,34px);margin:0;color:#fff4e3}
+.brasa-promotions-heading .brasa-campaign-cta {padding:9px 15px;font-size:13px;box-shadow:none}
+.brasa-promotions .brasa-promo-section-title {font-size:16px;margin:12px 0 8px}
+.brasa-promotions .brasa-promo-grid {gap:12px;grid-template-columns:repeat(3,minmax(0,1fr))}
+.brasa-promotions .brasa-product-card {display:grid;grid-template-columns:38% minmax(0,1fr);align-items:stretch;min-height:180px}
+.brasa-promotions .brasa-product-photo {height:100%;min-height:180px;aspect-ratio:auto}
+.brasa-promotions .brasa-product-content {min-width:0;padding:10px}
+.brasa-promotions .brasa-product-content > p {font-size:12px;line-height:1.35}
+.brasa-promotions .brasa-product-content h3 {font-size:15px;display:block;white-space:normal}
+.brasa-promotions .brasa-product-bottom {padding-top:5px;gap:5px}
+.brasa-promotions .brasa-product-bottom > div:first-child {flex-wrap:wrap;gap:5px}
+.brasa-promotions .brasa-product-bottom > div:first-child > span:first-child {font-size:22px}
+.brasa-promotions .brasa-product-actions button:last-child {font-size:12px;min-height:34px}
+.brasa-promotions .brasa-product-actions button:first-child {width:34px;height:34px}
+.brasa-promotions .brasa-coupon {padding:10px 12px;gap:5px}
+.brasa-promotions .brasa-coupon strong {font-size:18px}
+.brasa-promotions .brasa-coupon p,.brasa-promotions .brasa-coupon small {font-size:12px}
+.brasa-promotions .brasa-coupon button {padding:7px}
+.brasa-promotions .brasa-promo-back {margin-top:10px}
+@media(max-width:1100px){.brasa-promotions .brasa-promo-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:680px){.brasa-promotions .brasa-promo-grid{grid-template-columns:1fr}.brasa-promotions-heading{flex-direction:row;align-items:center;flex-wrap:wrap}.brasa-promotions .brasa-product-card{grid-template-columns:35% minmax(0,1fr)}}
