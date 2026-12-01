@@ -12,10 +12,32 @@
     <img src="https://img.shields.io/badge/Estado-Demo%20p%C3%BAblica-orange" alt="Demo pública" />
   </p>
   <img src="src/assets/images/hero_brasa_burger_1795785691467.jpg" width="100%" alt="Fotografía gastronómica de la campaña BRASA BURGER" />
-  <p><a href="https://saul-leon-gutierrez.github.io/brasa-burger/">Demo publicada (si Pages está habilitado)</a> · <a href="#instalación-local">Instalación</a> · <a href="#entornos-y-rutas">Módulos</a> · <a href="#seguridad-y-producción">Seguridad</a></p>
+  <p><a href="https://saul-leon-gutierrez.github.io/brasa-burger/">Abrir demo (disponibilidad no confirmada)</a> · <a href="#instalación-local">Instalación</a> · <a href="#entornos-y-rutas">Módulos</a> · <a href="#seguridad-y-producción">Seguridad</a></p>
 </div>
 
-> **Estado del proyecto:** `main` contiene la demo original. El rediseño documentado aquí está disponible en la [rama feat/campaign-home](https://github.com/SAUL-LEON-GUTIERREZ/BRASA-BURGER/tree/feat/campaign-home), en revisión mediante el [PR #2](https://github.com/SAUL-LEON-GUTIERREZ/BRASA-BURGER/pull/2). Las rutas y mejoras nuevas descritas abajo corresponden a esa rama, no necesariamente a la demo publicada. Las pruebas del rediseño siguen pendientes.
+> **Estado al 1 de diciembre de 2026:** proyecto demostrativo público. La rama `main` conserva la versión original; la evolución comercial está en [feat/campaign-home](https://github.com/SAUL-LEON-GUTIERREZ/BRASA-BURGER/tree/feat/campaign-home), con el [PR #2 abierto](https://github.com/SAUL-LEON-GUTIERREZ/BRASA-BURGER/pull/2), actualmente sin integración confirmada. El [último despliegue consultado](https://github.com/SAUL-LEON-GUTIERREZ/BRASA-BURGER/actions/runs/46695321868) falló. No se garantiza la disponibilidad de la demo en línea.
+
+## Una plataforma, tres experiencias
+
+| 🛒 Comercio digital | 📊 Gestión empresarial | 🍳 Operación de cocina |
+| :--- | :--- | :--- |
+| Descubrir productos y personalizar pedidos | Consultar pedidos, catálogo e indicadores | Organizar la preparación y actualizar estados |
+| Promociones y fidelización en la rama de evolución | Inventario y configuración comercial | Seguimiento operativo |
+| Enfoque: conversión y facilidad de compra | Enfoque: control del negocio | Enfoque: coordinación del servicio |
+
+**Caso de estudio de HONKO Software:** diseño de una solución gastronómica adaptada al mercado peruano, desde la experiencia de compra hasta la preparación del pedido. Las capacidades descritas son demostrativas; no representan una operación comercial real.
+
+### Accesos rápidos para evaluar el proyecto
+
+| Recurso | Acceso |
+|---|---|
+| Código de la versión principal | [main](https://github.com/SAUL-LEON-GUTIERREZ/BRASA-BURGER/tree/main) |
+| Evolución de la interfaz comercial | [feat/campaign-home](https://github.com/SAUL-LEON-GUTIERREZ/BRASA-BURGER/tree/feat/campaign-home) |
+| Historial y revisión de cambios | [Pull requests](https://github.com/SAUL-LEON-GUTIERREZ/BRASA-BURGER/pulls) |
+| Evidencia de compilación y despliegue | [GitHub Actions](https://github.com/SAUL-LEON-GUTIERREZ/BRASA-BURGER/actions) |
+| Pruebas de navegación | [Playwright](e2e/storefront.spec.ts) |
+| Documentación de integración | [Arquitectura](docs/ARCHITECTURE_AND_LARAVEL_INTEGRATION.md) |
+| Contacto comercial | [HONKO Software](https://honkosoftware.com) |
 
 ## Índice
 
@@ -150,6 +172,17 @@ La pantalla incluye prioridades, temporizadores, filtros de sucursal e indicacio
 
 ## Arquitectura y tecnologías
 
+### Decisiones de ingeniería
+
+| Decisión | Beneficio | Límite actual |
+|---|---|---|
+| Estado global compartido | Permite demostrar el ciclo completo de pedido | Persistencia local, sin sincronización entre dispositivos |
+| Navegación por hash | Facilita el alojamiento estático | No sustituye autorización del servidor |
+| PWA | Permite instalar la interfaz en navegadores compatibles | No garantiza operaciones ni pagos sin conexión |
+| Separación de pantallas por función | Reduce mezcla entre compra, administración y cocina | No constituye aislamiento de seguridad |
+
+
+
 ```mermaid
 flowchart TD
     C[Tienda del cliente] --> Z[Zustand]
@@ -276,7 +309,19 @@ El workflow de GitHub Actions configura Node 22, comprueba TypeScript, ejecuta V
 
 Para publicar, habilitar **Settings → Pages → GitHub Actions**, validar el PR y fusionarlo cuando esté aprobado. GitHub Pages sirve archivos estáticos; no ejecuta Express ni un backend Laravel.
 
-No se afirma que las pruebas de la última revisión hayan pasado hasta contar con resultados verificables.
+**Estado verificable de CI:** [última ejecución consultada: fallida](https://github.com/SAUL-LEON-GUTIERREZ/BRASA-BURGER/actions/runs/46695321868). La rama principal dispone de `bun.lock`, pero no de `package-lock.json`; el workflow usa `npm ci`, por lo que existe una incompatibilidad de instalación reproducible que debe resolverse. No se ha ejecutado una nueva suite de pruebas durante esta actualización documental.
+
+### Guía de evaluación manual
+
+| Escenario | Resultado esperado (por verificar) |
+|---|---|
+| Personalizar un producto | El carrito refleja extras, cantidad y notas |
+| Aplicar un cupón válido | El descuento corresponde a sus condiciones |
+| Completar un pedido ficticio | Se genera un pedido consultable |
+| Cambiar estado desde cocina | El seguimiento refleja el cambio en la misma instancia |
+| Abrir en móvil | La interfaz conserva controles visibles y utilizables |
+
+Estos escenarios son criterios de aceptación, no resultados certificados.
 
 ## Seguridad y producción
 
