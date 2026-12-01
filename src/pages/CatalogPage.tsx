@@ -1,6 +1,7 @@
 import { Search, SlidersHorizontal, Flame, Tag, Beef, Crown, Utensils, Users, Drumstick, CupSoda, CakeSlice, Sandwich } from 'lucide-react';
 import React, { useEffect, useMemo, useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
+import { OptimizedImage } from '../components/OptimizedImage';
 import { ProductCard } from '../components/ProductCard';
 import { CATEGORY_DEFINITIONS } from '../config/brand.config';
 import { useAppStore } from '../store/useAppStore';
@@ -11,6 +12,9 @@ type SortOption = 'featured' | 'price_asc' | 'price_desc' | 'fastest';
 export const CatalogPage: React.FC = () => {
   const [searchParams, setSearchParams] = useSearchParams();
   const products = useAppStore((s) => s.products);
+  const banners = useAppStore((s) => s.banners);
+  const promotionsOnly = searchParams.get('cat') === 'promociones';
+  const promotionBanner = banners.find(b => b.active && b.targetCategory === 'promociones');
 
   const initialCat = (searchParams.get('cat') as ProductCategory | 'all') || 'all';
   const [selectedCat, setSelectedCat] = useState<ProductCategory | 'all'>(initialCat);
@@ -63,11 +67,15 @@ export const CatalogPage: React.FC = () => {
     <main className="brasa-catalog min-h-screen">
       <div className="brasa-catalog-inner">
         <div className="brasa-catalog-heading">
-          <div className="brasa-catalog-title"><Flame aria-hidden="true"/><div><h1>Carta <span>BRASA BURGER</span></h1><p>Hamburguesas al carbón, combos y auténtico sabor peruano.</p></div></div>
+          <div className="brasa-catalog-title"><Flame aria-hidden="true"/><div><h1>{promotionsOnly ? "Promociones" : "Carta"} <span>BRASA BURGER</span></h1><p>{promotionsOnly ? "Descubre las ofertas disponibles de nuestra parrilla." : "Hamburguesas al carbón, combos y auténtico sabor peruano."}</p></div></div>
 
 
         </div>
 
+        {promotionsOnly && promotionBanner && <section className="brasa-promo-feature">
+          <OptimizedImage src={promotionBanner.image} alt="" className="brasa-promo-image"/>
+          <div><span>{promotionBanner.badgeText}</span><h2>{promotionBanner.title}</h2><p>{promotionBanner.subtitle}</p><a href="#/menu?cat=promociones" onClick={e=>{e.preventDefault();document.getElementById('brasa-product-results')?.scrollIntoView({block:'start'});}}>Ver ofertas disponibles</a></div>
+        </section>}
         {/* Category Filter Tabs */}
         <div
           role="tablist"
@@ -172,7 +180,7 @@ export const CatalogPage: React.FC = () => {
             </button>
           </div>
         ) : (
-          <div className="brasa-catalog-grid">
+          <div id="brasa-product-results" className="brasa-catalog-grid">
             {filteredProducts.map((product) => (
               <ProductCard key={product.id} product={product} />
             ))}
