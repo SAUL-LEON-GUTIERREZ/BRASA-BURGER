@@ -1,122 +1,291 @@
-# BRASA BURGER — E-Commerce Gastronómico Premium
+<div align="center">
+  <img src="public/icon.svg" alt="Logotipo BRASA BURGER" width="92" />
+  <h1>BRASA BURGER</h1>
+  <p><strong>Parrilla al carbón · Comercio electrónico gastronómico · Perú</strong></p>
+  <p>Una experiencia digital de pedidos, gestión comercial y operación de cocina, desarrollada por <a href="https://honkosoftware.com">HONKO Software</a>.</p>
+  <p>
+    <img src="https://img.shields.io/badge/React-19-20232a?logo=react" alt="React 19" />
+    <img src="https://img.shields.io/badge/TypeScript-7-3178c6?logo=typescript&logoColor=white" alt="TypeScript 7" />
+    <img src="https://img.shields.io/badge/Vite-8-646cff?logo=vite&logoColor=white" alt="Vite 8" />
+    <img src="https://img.shields.io/badge/PWA-instalable-ff651d" alt="PWA" />
+    <img src="https://img.shields.io/badge/Licencia-MIT-green" alt="MIT" />
+    <img src="https://img.shields.io/badge/Estado-Demo%20p%C3%BAblica-orange" alt="Demo pública" />
+  </p>
+  <img src="src/assets/images/hero_brasa_burger_1795785691467.jpg" width="100%" alt="Fotografía gastronómica de la campaña BRASA BURGER" />
+  <p><a href="https://saul-leon-gutierrez.github.io/brasa-burger/">Demo publicada (si Pages está habilitado)</a> · <a href="#instalación-local">Instalación</a> · <a href="#entornos-y-rutas">Módulos</a> · <a href="#seguridad-y-producción">Seguridad</a></p>
+</div>
 
-Plataforma web comercial e instalable (PWA) para hamburgueserías y cadenas gastronómicas en Perú, diseñada y desarrollada por **HONKO Software**.
+> **Estado de esta versión:** rama `feat/campaign-home`, en revisión mediante el [PR #2](https://github.com/SAUL-LEON-GUTIERREZ/BRASA-BURGER/pull/2). Las vistas descritas corresponden a esta rama; la demo publicada desde `main` puede mostrar una versión anterior. La compilación y las pruebas de los últimos cambios aún requieren validación.
 
-- **Repositorio oficial:** `https://github.com/SAUL-LEON-GUTIERREZ/brasa-burger`
-- **Demostración en vivo:** `https://saul-leon-gutierrez.github.io/brasa-burger/`
-- **Moneda y mercado:** Soles peruanos (`S/`) · Perú (IGV 18% referencial)
-- **Estado:** Producto demostrativo público con persistencia local (`LocalStorage`) y contratos preparados para backend Laravel + MySQL.
+## Índice
 
----
+- [Descripción del proyecto](#descripción-del-proyecto)
+- [Galería gastronómica](#galería-gastronómica)
+- [Entornos y rutas](#entornos-y-rutas)
+- [Funcionalidades](#funcionalidades)
+- [Arquitectura y tecnologías](#arquitectura-y-tecnologías)
+- [Instalación local](#instalación-local)
+- [Pruebas y despliegue](#pruebas-y-despliegue)
+- [Seguridad y producción](#seguridad-y-producción)
+- [Hoja de ruta](#hoja-de-ruta)
+- [Créditos y licencia](#créditos-y-licencia)
 
-## Características principales
+## Descripción del proyecto
 
-### 1. Tienda Online Orientada a Conversión
-- **Encabezado y barra de contexto:** Barra promocional superior descartable, selector de **Delivery vs. Recojo en tienda**, selector de **6 sucursales en Lima**, buscador instantáneo inteligente, cuenta demo **Club Brasa** y carrito lateral dinámico.
-- **Catálogo de 34 productos en 9 categorías:** Promociones, Hamburguesas Clásicas, Premium, Pollo, Combos Personales, Combos Familiares, Acompañamientos, Bebidas y Postres.
-- **Personalización profunda:** Selección de tamaño/variante, retiro de ingredientes, agregados pagados, notas de cocina sanitizadas y recomendaciones de venta cruzada (*cross-sell*).
-- **Checkout peruano demostrativo:** Compra como invitado o con perfil Club Brasa, programación de horarios, cupones de descuento (`BIENVENIDO15`, `BRASAFUEGO`, `CHICHA5`, `FAMILIA20`), canje de puntos y métodos de pago simulados (**Yape**, **Plin**, **Tarjeta**, **Efectivo** con cálculo de vuelto).
-- **Seguimiento visual del pedido:** Línea de tiempo en vivo sincronizada con cocina y boleta demostrativa.
-- **WhatsApp flotante configurable** desde el panel administrativo.
+BRASA BURGER es un proyecto demostrativo de comercio electrónico para hamburgueserías, restaurantes y cadenas gastronómicas. Integra la experiencia de compra del cliente con un panel empresarial y una pantalla de cocina (KDS), utilizando datos de ejemplo persistidos en el navegador.
 
-### 2. Panel Administrativo Ejecutivo (`#/admin`)
-Entorno separado visualmente de la tienda y marcado explícitamente como **Modo Demostración**:
-- Dashboard ejecutivo con KPIs, filtro por rango de fechas y gráficos interactivos (**Recharts**).
-- Gestión de pedidos en tiempo real simulados con búsqueda, paginación y exportación CSV segura.
-- CRUD completo de productos, disponibilidad, precios e imágenes.
-- Control de inventario e ingredientes con alertas de stock bajo y reposición rápida.
-- Gestión de cupones promocionales y edición en vivo de los banners publicitarios de la portada.
-- Clientes Club Brasa, sucursales y zonas de reparto en Lima, roles simulados, reportes y configuración del negocio.
+La propuesta visual combina fotografía gastronómica, negro carbón, naranja fuego y tonos cálidos en la tienda; el entorno administrativo utiliza una interfaz clara y corporativa. El catálogo inicial incluye 34 productos, nueve categorías y seis sucursales ficticias en Lima Metropolitana.
 
-### 3. Pantalla de Cocina — Kitchen Display System (`#/kds`)
-- Flujo completo de 7 estados: `Pedido recibido` → `Confirmado` → `En preparación` → `Listo para entregar` → `En camino` → `Entregado` / `Cancelado`.
-- Temporizadores en vivo (`mm:ss`), prioridades (`Normal`, `Alta`, `Urgente`), filtro por sede y simulador de pedidos entrantes.
+**No es una tienda operativa que acepte pagos reales ni un sistema administrativo protegido por autenticación de servidor.**
 
-### 4. Optimización Técnica, SEO y PWA
-- **PWA instalable:** `vite-plugin-pwa`, Web App Manifest completo, íconos PNG `192x192`, `512x512`, `maskable` y `apple-touch-icon`, indicador de modo sin conexión.
-- **SEO Técnico:** Metadatos Open Graph, Twitter Card y datos estructurados `Schema.org` (`Restaurant`).
+## Galería gastronómica
 
----
+Las siguientes imágenes son recursos visuales del propio repositorio, no capturas de pantalla de las interfaces. Algunos productos todavía comparten imágenes.
 
-## Arquitectura y estructura de carpetas
+<table>
+<tr>
+<td width="50%"><img src="src/assets/images/promo_combo_duo_1795785691818.jpg" alt="Promoción de dos hamburguesas" width="100%"/><br/><strong>Combos y promociones</strong></td>
+<td width="50%"><img src="src/assets/images/burger_classic_brasa_1795785692617.jpg" alt="Hamburguesa clásica" width="100%"/><br/><strong>Clásicas a la brasa</strong></td>
+</tr>
+<tr>
+<td><img src="src/assets/images/burger_premium_criolla_1795785692485.jpg" alt="Hamburguesa premium criolla" width="100%"/><br/><strong>Sabor criollo</strong></td>
+<td><img src="src/assets/images/burger_doble_tocino_1795785693351.jpg" alt="Hamburguesa doble tocino" width="100%"/><br/><strong>Premium y tocino</strong></td>
+</tr>
+<tr>
+<td><img src="src/assets/images/burger_chicken_crispy_1795785694179.jpg" alt="Hamburguesa de pollo crujiente" width="100%"/><br/><strong>Pollo crispy</strong></td>
+<td><img src="src/assets/images/combo_familiar_brasa_1795785694286.jpg" alt="Combo familiar" width="100%"/><br/><strong>Combos familiares</strong></td>
+</tr>
+</table>
 
-```text
-brasa-burger/
-├── .github/workflows/deploy.yml       # CI/CD automático hacia GitHub Pages
-├── docs/
-│   ├── ARCHITECTURE_AND_LARAVEL_INTEGRATION.md
-│   └── SECURITY_AND_LIMITATIONS.md
-├── e2e/storefront.spec.ts             # Pruebas end-to-end con Playwright
-├── public/                            # Íconos PWA y favicon SVG original
-├── src/
-│   ├── assets/images/                 # Fotografía gastronómica propia del proyecto
-│   ├── components/                    # Header, Footer, CartDrawer, ProductModal, ProductCard, PWA
-│   ├── config/brand.config.ts         # Configuración centralizada de marca y rutas
-│   ├── data/                          # Catálogo (34 productos) y semillas Lima
-│   ├── hooks/                         # Hooks de instalación PWA y conectividad
-│   ├── pages/                         # HomePage, CatalogPage, CheckoutPage, OrderTrackingPage, AdminPage, KdsPage
-│   ├── services/                      # Contratos API REST, lógica de negocio y adaptadores futuros
-│   ├── store/useAppStore.ts           # Estado global Zustand + persistencia LocalStorage
-│   ├── types/domain.ts                # Tipado estricto TypeScript
-│   └── utils/                         # Seguridad (XSS/CSV/validación) y formateo PEN
-├── index.html
-├── package.json
-├── vite.config.ts
-├── vitest.config.ts
-└── playwright.config.ts
+## Entornos y rutas
+
+| Entorno | Ruta local | Propósito |
+|---|---|---|
+| Inicio | [localhost:3000/](http://localhost:3000/) | Carrusel de campañas, selección de entrega y buscador |
+| Carta | [/#/menu](http://localhost:3000/#/menu) | Catálogo, categorías, filtros y compra |
+| Promociones | [/#/promociones](http://localhost:3000/#/promociones) | Ofertas específicas y cupones para el carrito |
+| Locales | [/#/locales](http://localhost:3000/#/locales) | Directorio, mapa y selección de sede |
+| Club Brasa | [/#/club](http://localhost:3000/#/club) | Membresía, puntos y niveles |
+| Checkout | [/#/checkout](http://localhost:3000/#/checkout) | Datos de entrega y pago simulado |
+| Seguimiento | `/#/pedido/:orderId` | Estado y detalle de un pedido existente |
+| Administración | [/#/admin](http://localhost:3000/#/admin) | Gestión empresarial |
+| Cocina | [/#/kds](http://localhost:3000/#/kds) | Gestión operativa de pedidos |
+
+Las rutas administrativas y de cocina son accesibles públicamente en la demo. La separación de interfaz no constituye autorización ni control de acceso.
+
+## Funcionalidades
+
+### Tienda y experiencia del cliente
+
+- Portada independiente del catálogo, con banners configurables, flechas e indicadores de campaña.
+- Carta adaptable con búsqueda por producto o ingrediente, ordenamiento y disponibilidad.
+- Personalización: variantes, retiro de ingredientes, extras, cantidad y notas para cocina.
+- Carrito lateral con resumen, descuentos y recomendaciones.
+- Promociones independientes: productos de la categoría promocional y cupones con consumo mínimo.
+- Selección de delivery o recojo y sucursal; tarifas y tiempos estimados de ejemplo.
+- Club Brasa con puntos acumulados y niveles Carbón, Fuego y Leyenda.
+- Checkout simulado con Yape, Plin, tarjeta y efectivo; no ingresar información de pago real.
+- Seguimiento de pedidos y comprobante demostrativo.
+- PWA, indicador sin conexión y acceso configurable a WhatsApp.
+
+### Administración empresarial
+
+| Módulo | Alcance de la demo |
+|---|---|
+| Dashboard | Importes de pedidos no cancelados, ticket medio, pedidos activos y stock bajo; series históricas simuladas |
+| Pedidos | Búsqueda, paginación, actualización de estados y CSV |
+| Productos | Alta, edición, disponibilidad, precio e imagen |
+| Inventario | Stock de ejemplo, alertas y reposición |
+| Marketing | Cupones y edición de campañas |
+| Clientes | Perfiles y puntos demostrativos |
+| Sucursales | Activación y configuración de tarifas |
+| Usuarios | Roles y permisos representados como datos de ejemplo |
+| Reportes | Exportación de datos locales |
+| Configuración | Parámetros comerciales y restablecimiento confirmado |
+
+### Cocina — KDS
+
+El flujo de estados de ejemplo conecta la gestión administrativa con el seguimiento del cliente:
+
+```mermaid
+flowchart LR
+    A[Recibido] --> B[Confirmado]
+    B --> C[En preparación]
+    C --> D[Listo]
+    D --> E[En camino]
+    E --> F[Entregado]
+    D --> F
+    A -.-> G[Cancelado]
 ```
 
----
+La pantalla incluye prioridades, temporizadores, filtros de sucursal e indicaciones de preparación. El estado compartido se mantiene mediante Zustand y persistencia local; no equivale a sincronización multiusuario en tiempo real.
 
-## Instalación y ejecución local
+## Arquitectura y tecnologías
 
-### Requisitos previos
-- Node.js 20 o superior
-- npm 10 o superior
+```mermaid
+flowchart TD
+    C[Tienda del cliente] --> Z[Zustand]
+    A[Panel administrativo] --> Z
+    K[Pantalla KDS] --> Z
+    Z --> L[(LocalStorage)]
+    Z --> S[Servicios y cálculos]
+    C --> M[Google Maps opcional]
+    E[Express local] --> V[Vite]
+    E --> H[API de salud y consulta opcional]
+    S -. Integración futura .-> B[Laravel + MySQL]
+```
 
-### Pasos
-```bash
-# 1. Clonar el repositorio
-git clone https://github.com/SAUL-LEON-GUTIERREZ/brasa-burger.git
-cd brasa-burger
+| Tecnología | Uso |
+|---|---|
+| React 19 + TypeScript 7 | Interfaz y modelos tipados |
+| Vite 8 + Tailwind CSS 4 | Desarrollo, compilación y estilos |
+| React Router | Navegación mediante hash, compatible con alojamiento estático |
+| Zustand | Estado y persistencia en navegador |
+| Lucide + Motion | Iconografía y animaciones |
+| Recharts | Gráficos del dashboard |
+| Three.js | Dependencia disponible para experimentos visuales; no se garantiza un visor fotorrealista en portada |
+| Express + tsx | Servidor de desarrollo y endpoints opcionales |
+| Google Maps | Mapa de sucursales con alternativa cuando no hay clave o cuota |
+| Vitest + Playwright | Pruebas automatizadas |
+| vite-plugin-pwa | Manifest y service worker |
 
-# 2. Instalar dependencias
+### Organización del código
+
+```text
+BRASA-BURGER/
+├── .github/workflows/deploy.yml
+├── docs/                     # Arquitectura, seguridad y limitaciones
+├── e2e/                      # Pruebas de extremo a extremo
+├── public/                   # Logo, favicon e iconos PWA
+├── src/
+│   ├── assets/images/         # Imágenes gastronómicas
+│   ├── components/           # Header, carrito, personalización y mapas
+│   ├── config/               # Identidad y parámetros comerciales
+│   ├── data/                 # Catálogo y semillas
+│   ├── hooks/                # PWA y conectividad
+│   ├── pages/                # Tienda, promociones, gestión y cocina
+│   ├── services/             # Cálculos y contratos de integración
+│   ├── store/                # Estado global
+│   ├── types/                # Modelos del dominio
+│   ├── utils/                # Validación, formato y exportación
+│   └── index.css             # Estilos
+├── server.ts
+├── package.json
+├── vite.config.ts
+└── LICENSE
+```
+
+## Instalación local
+
+### Requisitos
+
+- Git.
+- Node.js 22 actualizado o una versión compatible con las dependencias instaladas (por ejemplo, Node 24).
+- npm.
+- No se necesita XAMPP, MySQL ni Laravel para ejecutar la demo.
+
+### Windows (CMD)
+
+```cmd
+cd /d C:\xampp\htdocs
+git clone -b feat/campaign-home https://github.com/SAUL-LEON-GUTIERREZ/BRASA-BURGER.git BRASA-BURGER-PREVIEW
+cd BRASA-BURGER-PREVIEW
 npm install
-
-# 3. Ejecutar servidor de desarrollo (puerto 3000)
 npm run dev
+```
 
-# 4. Verificar tipos TypeScript
+Abrir **http://localhost:3000**. Mantener la terminal abierta.
+
+Si aparece el conflicto de dependencias entre Vite 8 y esbuild 0.25 que se observó durante la instalación local, revisar el mensaje de npm y, cuando corresponda, actualizar la dependencia compatible:
+
+```cmd
+npm pkg set "devDependencies.esbuild=^0.28.2"
+npm install
+```
+
+Este ajuste modifica el manifiesto local. La rama revisada todavía no contiene `package-lock.json`; se recomienda corregir las versiones y confirmar el lockfile antes de usar `npm ci` en CI.
+
+Para actualizar una copia existente, detener antes el servidor con Ctrl+C:
+
+```cmd
+cd /d C:\xampp\htdocs\BRASA-BURGER-PREVIEW
+git pull --ff-only origin feat/campaign-home
+npm run dev
+```
+
+Si el puerto 3000 está ocupado, cerrar la instancia anterior de la aplicación o usar otro puerto:
+
+```cmd
+set PORT=3001
+npm run dev
+```
+
+El servidor Vite también puede entrar en conflicto con otro proceso que utilice su puerto WebSocket; detener la instancia anterior si ocurre.
+
+### Variables opcionales
+
+| Variable | Propósito |
+|---|---|
+| `PORT` | Puerto Express, por defecto 3000 |
+| `VITE_GOOGLE_MAPS_API_KEY` | Clave pública restringida por origen y API para el mapa |
+| `GEMINI_API_KEY` | Clave privada del servidor para consulta opcional; no poner en el frontend |
+| `GITHUB_PAGES` | Activa la base de compilación para Pages |
+
+No publicar archivos `.env` con secretos. La demo puede funcionar sin servicios externos; el mapa mostrará su alternativa cuando falte una clave.
+
+## Pruebas y despliegue
+
+```bash
 npm run lint
-
-# 5. Ejecutar pruebas unitarias y de componentes (Vitest)
 npm run test
-
-# 6. Compilar para producción estándar o GitHub Pages
+npx playwright install chromium
+npm run test:e2e
 npm run build
 npm run build:gh-pages
 ```
 
-### Pruebas End-to-End (Playwright)
-```bash
-npx playwright install chromium
-npm run test:e2e
-```
+El workflow de GitHub Actions configura Node 22, comprueba TypeScript, ejecuta Vitest y compila para GitHub Pages en la rama `main`. Requiere un lockfile válido porque utiliza `npm ci`.
+
+Para publicar, habilitar **Settings → Pages → GitHub Actions**, validar el PR y fusionarlo cuando esté aprobado. GitHub Pages sirve archivos estáticos; no ejecuta Express ni un backend Laravel.
+
+No se afirma que las pruebas de la última revisión hayan pasado hasta contar con resultados verificables.
+
+## Seguridad y producción
+
+El código incluye utilidades de saneamiento y exportación CSV segura. Sin embargo, la demo no ofrece aislamiento entre usuarios ni seguridad de producción.
+
+Antes de utilizar el proyecto con clientes reales:
+
+- Implementar autenticación, sesiones y RBAC verificado en el servidor.
+- Migrar pedidos, usuarios y stock a una base de datos transaccional.
+- Validar precios, descuentos, caducidad de cupones e inventario de manera autoritativa.
+- Integrar pasarelas de pago y webhooks verificables; no almacenar datos sensibles de tarjetas.
+- Incorporar facturación electrónica, protección de datos, auditoría y monitoreo.
+- Proteger los endpoints externos con límites de uso, validación y control de acceso.
+
+Consultar [Arquitectura e integración Laravel](docs/ARCHITECTURE_AND_LARAVEL_INTEGRATION.md) y [Seguridad y limitaciones](docs/SECURITY_AND_LIMITATIONS.md).
+
+## Hoja de ruta
+
+- [x] Separación de tienda, administración y KDS.
+- [x] Rutas independientes de promociones, locales y fidelización.
+- [x] Rediseño de carta, carrito y personalización.
+- [x] Dashboard administrativo compacto.
+- [ ] Capturas reales verificadas de todas las vistas.
+- [ ] Fotografías individuales y coherentes para todos los productos.
+- [ ] Auditoría de accesibilidad y pruebas completas de la rama actual.
+- [ ] Corrección definitiva de dependencias y lockfile.
+- [ ] Backend Laravel + MySQL, autenticación y permisos.
+- [ ] Integraciones reales de pagos, facturación y logística.
+
+## Créditos y licencia
+
+**Desarrollo:** [HONKO Software](https://honkosoftware.com) · Perú.
+
+Código fuente bajo [Licencia MIT](LICENSE). Los recursos gráficos y dependencias pueden estar sujetos a condiciones propias; verificar su procedencia y permisos antes de reutilizarlos comercialmente.
+
+Las marcas y métodos de pago mencionados se presentan con fines demostrativos y no implican afiliación ni certificación.
 
 ---
 
-## Publicación en GitHub Pages
-
-1. Sube este proyecto al repositorio `https://github.com/SAUL-LEON-GUTIERREZ/brasa-burger` en la rama `main`.
-2. En GitHub, ve a **Settings → Pages → Build and deployment** y selecciona **Source: GitHub Actions**.
-3. El workflow `.github/workflows/deploy.yml` ejecutará automáticamente `npm run lint`, `npm run test`, `npm run build:gh-pages` (con `base: '/brasa-burger/'`) y publicará el sitio en:
-   `https://saul-leon-gutierrez.github.io/brasa-burger/`
-
----
-
-## Créditos y licencias
-
-- **Código fuente:** Licencia MIT (`LICENSE`), desarrollado por **HONKO Software**.
-- **Fotografías gastronómicas:** Activos originales generados localmente para este proyecto en `src/assets/images/` libres de marcas protegidas de terceros.
-- **Iconografía UI:** `lucide-react` (Licencia ISC).
-- **Tipografías:** Google Fonts (`Bricolage Grotesque`, `Plus Jakarta Sans`, `JetBrains Mono` bajo licencia SIL Open Font License).
+<div align="center"><strong>BRASA BURGER · Tecnología al servicio de la gastronomía</strong><br/>Desarrollado por HONKO Software</div>
