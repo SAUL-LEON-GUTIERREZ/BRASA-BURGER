@@ -138,3 +138,32 @@
 @media(max-width:1180px) { .brasa-catalog-grid { grid-template-columns:repeat(3,minmax(0,1fr)); } }
 @media(max-width:850px) { .brasa-catalog-grid { grid-template-columns:repeat(2,minmax(0,1fr)); } .brasa-catalog-heading { min-height:90px; } .brasa-catalog { padding-bottom:80px; } }
 @media(max-width:480px) { .brasa-catalog-grid { grid-template-columns:1fr; } .brasa-catalog-count { margin-left:0; } .brasa-catalog-title > svg {width:30px;height:30px;} }
+
+/* Keep the first catalog row actionable within typical desktop viewports. */
+.brasa-catalog-heading { min-height:0; padding:12px 0; }
+.brasa-catalog-title { gap:10px; }
+.brasa-catalog-title > svg { width:32px; height:32px; }
+.brasa-catalog-title h1 { font-size:clamp(25px,2.15vw,38px); }
+.brasa-catalog-title p { font-size:13px; margin-top:3px; }
+.brasa-catalog-tabs { padding:6px 2px; gap:6px; }
+.brasa-catalog-tabs button { min-height:36px; padding:7px 11px; font-size:12px; }
+.brasa-catalog-tools { padding:8px 0 12px; gap:8px 16px; }
+.brasa-catalog-tools input[type="search"],.brasa-catalog-tools select { min-height:36px; padding-top:6px; padding-bottom:6px; }
+.brasa-catalog-grid { gap:12px; }
+.brasa-catalog .brasa-product-photo { aspect-ratio: auto; height:clamp(132px,22svh,230px); flex-shrink:0; }
+.brasa-catalog .brasa-product-content { padding:9px 12px 12px; }
+.brasa-catalog .brasa-product-content h3 { font-size:clamp(15px,1.1vw,19px); margin-top:4px; }
+.brasa-catalog .brasa-product-content > p { font-size:13px; line-height:1.4; flex:0 0 auto; }
+.brasa-catalog .brasa-product-bottom { margin-top:auto; padding-top:8px; gap:6px; }
+.brasa-catalog .brasa-product-bottom > div:first-child > span:first-child { font-size:clamp(21px,1.6vw,26px); }
+.brasa-catalog .brasa-product-actions button:first-child { height:36px; width:36px; }
+.brasa-catalog .brasa-product-actions button:last-child { min-height:36px; padding:6px 12px; }
+@media(min-width:1024px) and (max-height:850px) {
+  .brasa-catalog .brasa-product-photo { height:clamp(120px,20svh,170px); }
+  .brasa-catalog-heading { padding:9px 0; }
+  .brasa-catalog-title h1 { font-size:30px; }
+}
+@media(max-width:850px) {
+  .brasa-catalog .brasa-product-photo { height:auto; aspect-ratio: 1.65; }
+  .brasa-catalog-tools { align-items:center; }
+}
