@@ -97,3 +97,44 @@
 .brasa-campaign-footer {padding:7px 16px;font-size:11px;}
 @media(min-width:1024px) and (max-height:800px) {.brasa-campaign {height:calc(100svh - 245px);min-height:320px}.brasa-campaign-copy {padding-top:12px;padding-bottom:25px}.brasa-campaign h1 {font-size:clamp(32px,3.4vw,58px)}}
 @media(max-width:767px) {.brasa-campaign {height:auto;min-height:0}.brasa-campaign-image {inset:auto;height:clamp(230px,55vw,360px)}.brasa-campaign-copy {width:100%;padding:20px 24px}.brasa-campaign:before {background:none}.brasa-campaign-price {top:12px;right:12px;padding:8px 12px}.brasa-campaign-price strong {font-size:25px}.brasa-campaign h1 {font-size:clamp(32px,8vw,50px)}}
+
+/* BRASA catalog: compact dark retail layout, scoped to the menu. */
+.brasa-catalog { background:#100d0b; color:#fff4e3; padding:0 0 32px; }
+.brasa-catalog-inner { max-width:1720px; margin:auto; padding:0 clamp(16px,3vw,54px); }
+.brasa-catalog-heading { display:flex; align-items:center; min-height:112px; padding:18px 0; background:radial-gradient(ellipse at 82% 100%,#77300f55,transparent 54%); }
+.brasa-catalog-title { display:flex; align-items:center; gap:16px; }
+.brasa-catalog-title > svg { color:#ff751e; width:46px; height:46px; flex-shrink:0; }
+.brasa-catalog-title h1 { font-size:clamp(28px,3vw,48px); font-weight:900; font-style:italic; line-height:1.1; }
+.brasa-catalog-title h1 span { color:#ff791f; }
+.brasa-catalog-title p { color:#d8c8ba; font-size:clamp(13px,1.2vw,17px); margin-top:6px; }
+.brasa-catalog-tabs { display:flex; gap:8px; overflow-x:auto; padding:10px 2px; }
+.brasa-catalog-tabs button { display:inline-flex; justify-content:center; align-items:center; gap:7px; background:#19130f; color:#fff4e3; border:1px solid #66412b; border-radius:12px; padding:10px 13px; font-size:13px; min-height:44px; }
+.brasa-catalog-tabs button svg { color:#ff8a28; }
+.brasa-catalog-tabs button[aria-selected="true"] { background:linear-gradient(110deg,#d74b00,#ff811e); border-color:#ffbe68; box-shadow:0 0 14px #ff651d40; color:white; }
+.brasa-catalog-tabs button[aria-selected="true"] svg { color:white; }
+.brasa-catalog-tools { display:flex; align-items:center; flex-wrap:wrap; gap:12px 20px; padding:14px 0 18px; }
+.brasa-catalog-tools > div:first-child { width:min(100%,420px); }
+.brasa-catalog-tools input[type="search"],.brasa-catalog-tools select { color:#fff4e3; background:#211a15; border:1px solid #6b4b36; border-radius:11px; min-height:42px; }
+.brasa-catalog-tools input::placeholder { color:#b5a79a; }
+.brasa-catalog-tools label { color:#fff4e3; font-size:13px; }
+.brasa-catalog-count { margin-left:auto; color:#ff9c42; font-weight:800; font-size:14px; }
+.brasa-catalog-grid { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:16px; }
+.brasa-catalog .brasa-product-card { background:linear-gradient(160deg,#241711,#1a130f); border:1px solid #67442f; border-radius:15px; box-shadow:0 8px 20px #0003; min-width:0; }
+.brasa-catalog .brasa-product-card:hover { border-color:#ff812e; }
+.brasa-catalog .brasa-product-photo { aspect-ratio: 1.55; background:#17100c; }
+.brasa-catalog .brasa-product-photo img { object-position:center; }
+.brasa-catalog .brasa-product-content { padding:12px 14px 14px; }
+.brasa-catalog .brasa-product-content > div:first-child { color:#eab783; font-size:11px; }
+.brasa-catalog .brasa-product-content h3 { color:#fff4e3; font-size:clamp(15px,1.2vw,20px); }
+.brasa-catalog .brasa-product-content > p { color:#d7c9bf; font-size:13px; }
+.brasa-product-badge { display:none; }
+.brasa-catalog .brasa-product-badge { position:absolute; top:10px; left:10px; display:inline-flex; align-items:center; gap:4px; background:#ba251b; color:white; padding:5px 10px; border-radius:999px; font-size:12px; font-weight:800; }
+.brasa-catalog .brasa-product-bottom { display:flex; flex-direction:column; align-items:stretch; gap:8px; margin-top:10px; padding-top:8px; border-color:#ffffff12; }
+.brasa-catalog .brasa-product-bottom > div:first-child > span:first-child { color:#ff922d; font-size:clamp(20px,1.8vw,29px); font-weight:900; }
+.brasa-catalog .brasa-product-actions { display:flex; gap:8px; }
+.brasa-catalog .brasa-product-actions button:first-child { color:#ffab5b; border-color:#815437; height:40px; width:40px; }
+.brasa-catalog .brasa-product-actions button:last-child { flex:1; justify-content:center; min-height:40px; background:linear-gradient(110deg,#ff9839,#ff650c); color:#1c1008; font-size:14px; }
+.brasa-catalog .brasa-product-actions button:last-child:disabled { background:#625b55; color:#eee; }
+@media(max-width:1180px) { .brasa-catalog-grid { grid-template-columns:repeat(3,minmax(0,1fr)); } }
+@media(max-width:850px) { .brasa-catalog-grid { grid-template-columns:repeat(2,minmax(0,1fr)); } .brasa-catalog-heading { min-height:90px; } .brasa-catalog { padding-bottom:80px; } }
+@media(max-width:480px) { .brasa-catalog-grid { grid-template-columns:1fr; } .brasa-catalog-count { margin-left:0; } .brasa-catalog-title > svg {width:30px;height:30px;} }
