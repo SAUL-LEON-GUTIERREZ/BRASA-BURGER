@@ -1,4 +1,4 @@
-import { Plus, SlidersHorizontal } from 'lucide-react';
+import { Plus, SlidersHorizontal, Flame, Clock } from 'lucide-react';
 import React from 'react';
 import { useAppStore } from '../store/useAppStore';
 import type { Product } from '../types/domain';
@@ -40,7 +40,7 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product }) => {
 
   return (
     <article
-      className={`group flex flex-col bg-white border border-[#181818]/10 rounded-xl overflow-hidden transition-transform duration-150 hover:-translate-y-0.5 hover:shadow-md ${
+      className={`brasa-product-card group flex flex-col bg-white border border-[#181818]/10 rounded-xl overflow-hidden transition-transform duration-150 hover:-translate-y-0.5 hover:shadow-md ${
         !product.available ? 'opacity-65' : ''
       }`}
     >
@@ -48,7 +48,7 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product }) => {
       <button
         type="button"
         onClick={() => setCustomizingProductId(product.id)}
-        className="relative aspect-[4/3] w-full bg-[#F5EFE6] overflow-hidden text-left cursor-pointer"
+        className="brasa-product-photo relative aspect-[4/3] w-full bg-[#F5EFE6] overflow-hidden text-left cursor-pointer"
         aria-label={`Personalizar ${product.name}`}
       >
         <OptimizedImage
@@ -57,6 +57,7 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product }) => {
           fallbackLabel={product.name}
           className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-[1.03]"
         />
+        {product.available && (product.isBestSeller || product.isLimitedOffer || product.category === "promociones") && <span className="brasa-product-badge"><Flame size={14} aria-hidden="true"/>{product.isLimitedOffer || product.category === "promociones" ? "Promo" : "Más pedido"}</span>}
         {!product.available && (
           <div className="absolute inset-0 bg-[#181818]/65 flex items-center justify-center">
             <span className="px-3 py-1 bg-[#181818] text-white text-xs font-semibold rounded-md">
@@ -67,11 +68,11 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product }) => {
       </button>
 
       {/* Content */}
-      <div className="flex flex-col flex-1 p-4">
+      <div className="brasa-product-content flex flex-col flex-1 p-4">
         {/* Quiet 1-line unboxed metadata kicker (Zero-Pill Discipline) */}
         <div className="flex items-center justify-between gap-2 text-xs text-neutral-500">
           <span className="truncate">{product.categoryLabel}</span>
-          <span className="tabular-nums shrink-0">{product.prepMinutes} min</span>
+          <span className="tabular-nums shrink-0 inline-flex items-center gap-1"><Clock size={13} aria-hidden="true"/>{product.prepMinutes} min</span>
         </div>
 
         <h3 className="mt-1.5 text-base font-bold text-[#181818] leading-snug line-clamp-1">
@@ -94,7 +95,7 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product }) => {
           </p>
         )}
 
-        <div className="mt-4 pt-3 border-t border-[#181818]/8 flex items-center justify-between gap-3">
+        <div className="brasa-product-bottom mt-4 pt-3 border-t border-[#181818]/8 flex items-center justify-between gap-3">
           <div className="flex items-baseline gap-2 tabular-nums">
             <span className="text-lg font-bold text-[#181818]">{formatPEN(product.price)}</span>
             {product.originalPrice && product.originalPrice > product.price && (
@@ -104,7 +105,7 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product }) => {
             )}
           </div>
 
-          <div className="flex items-center gap-1.5 shrink-0">
+          <div className="brasa-product-actions flex items-center gap-1.5 shrink-0">
             <button
               type="button"
               onClick={() => setCustomizingProductId(product.id)}
