@@ -44,6 +44,7 @@
 - [Descripción del proyecto](#descripción-del-proyecto)
 - [Vista general del sistema](#vista-general-del-sistema)
 - [Galería gastronómica](#galería-gastronómica)
+- [Evidencia visual de la aplicación](#evidencia-visual-de-la-aplicación)
 - [Entornos y rutas](#entornos-y-rutas)
 - [Funcionalidades](#funcionalidades)
 - [Arquitectura y tecnologías](#arquitectura-y-tecnologías)
@@ -103,7 +104,39 @@ Las siguientes imágenes son recursos visuales del propio repositorio, no captur
 </tr>
 </table>
 
+## Evidencia visual de la aplicación
+
+La galería de alimentos anterior utiliza fotografías del proyecto. Para evaluar la interfaz real, se incluye una suite de captura reproducible con Playwright: [portfolio.spec.ts](e2e/portfolio.spec.ts).
+
+| Pantalla | Escritorio 1440 × 900 | Móvil 390 × 844 |
+|---|---|---|
+| Inicio | `inicio-desktop.png` | `inicio-mobile.png` |
+| Carta | `carta-desktop.png` | `carta-mobile.png` |
+| Administración | `administracion-desktop.png` | `administracion-mobile.png` |
+| Cocina | `cocina-desktop.png` | `cocina-mobile.png` |
+
+**Estado:** capturas programadas, todavía no generadas ni verificadas. No se incluyen imágenes simuladas como evidencia de ejecución.
+
+Desde una copia de `main`, con las dependencias instaladas y compatibles:
+
+```bash
+npx playwright install chromium
+npx playwright test e2e/portfolio.spec.ts
+```
+
+Las imágenes se guardarán en `docs/screenshots/`. Revisarlas visualmente antes de publicarlas: legibilidad, proporciones, carga de imágenes, navegación y ausencia de errores. Usar únicamente datos ficticios. La suite registra vistas, pero no certifica por sí sola que el diseño sea correcto.
+
 ## Entornos y rutas
+
+### Comparación de versiones
+
+| Vista | Rama principal | Rama de evolución |
+|---|---|---|
+| Inicio, carta, checkout y seguimiento | Rutas existentes | Rediseño en revisión |
+| Administración y cocina | Rutas existentes | Mejoras en revisión |
+| Promociones, locales y club independientes | No existen como rutas independientes en main | Documentadas en el PR de evolución |
+
+
 
 Rutas de la rama de rediseño `feat/campaign-home`.
 
@@ -344,7 +377,8 @@ Consultar [Arquitectura e integración Laravel](docs/ARCHITECTURE_AND_LARAVEL_IN
 - [x] Rutas independientes de promociones, locales y fidelización.
 - [x] Rediseño de carta, carrito y personalización.
 - [x] Dashboard administrativo compacto.
-- [ ] Capturas reales verificadas de todas las vistas.
+- [x] Suite reproducible para capturas de inicio, carta, administración y cocina en escritorio y móvil.
+- [ ] Ejecutar la suite y publicar capturas reales verificadas de todas las vistas.
 - [ ] Fotografías individuales y coherentes para todos los productos.
 - [ ] Auditoría de accesibilidad y pruebas completas de la rama actual.
 - [ ] Corrección definitiva de dependencias y lockfile.
