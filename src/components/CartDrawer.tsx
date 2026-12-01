@@ -95,7 +95,7 @@ export const CartDrawer: React.FC = () => {
       onClick={() => setCartOpen(false)}
     >
       <aside
-        className="w-full max-w-md bg-white h-full flex flex-col shadow-2xl"
+        className="brasa-cart-drawer w-full max-w-md bg-white h-full flex flex-col shadow-2xl"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Drawer Header */}
@@ -163,7 +163,7 @@ export const CartDrawer: React.FC = () => {
         )}
 
         {/* Items list */}
-        <div className="flex-1 overflow-y-auto p-5 space-y-4 scrollbar-thin">
+        <div className="brasa-cart-items flex-1 overflow-y-auto p-5 space-y-4 scrollbar-thin">
           {cart.length === 0 ? (
             <div className="h-full flex flex-col items-center justify-center text-center py-12">
               <div className="w-16 h-16 rounded-full bg-[#FFF4E3] flex items-center justify-center mb-4">
@@ -387,7 +387,7 @@ export const CartDrawer: React.FC = () => {
 
         {/* Summary & Checkout CTA */}
         {cart.length > 0 && (
-          <div className="border-t border-[#181818]/10 bg-neutral-50 p-5 space-y-2.5 shrink-0">
+          <div className="brasa-cart-summary border-t border-[#181818]/10 bg-neutral-50 p-5 space-y-2.5 shrink-0">
             <div className="flex justify-between text-xs text-neutral-600">
               <span>Subtotal</span>
               <span className="font-mono tabular-nums">{formatPEN(totals.subtotal)}</span>
