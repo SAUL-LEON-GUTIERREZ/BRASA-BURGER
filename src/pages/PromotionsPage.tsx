@@ -14,16 +14,16 @@ export const PromotionsPage: React.FC = () => {
   const setCartOpen = useAppStore(s => s.setCartOpen);
   const [feedback, setFeedback] = useState('');
   const subtotal = cart.reduce((sum, item) => sum + item.quantity * item.unitTotal, 0);
-  const offers = products.filter(p => p.available && (p.category === 'promociones' || p.isLimitedOffer || (p.originalPrice != null && p.originalPrice > p.price)));
+  const offers = products.filter(p => p.available && p.category === 'promociones');
   const validCoupons = coupons.filter(c => c.active && (!c.expiresAt || Date.parse(c.expiresAt) >= Date.now()));
   return <main className="brasa-catalog brasa-promotions">
     <div className="brasa-catalog-inner">
       <header className="brasa-promotions-heading">
-        <div><p><Flame size={18} aria-hidden="true"/> OFERTAS EXCLUSIVAS</p><h1>Más brasa. <span>Más ahorro.</span></h1><p>Elige tu promoción y disfruta el descuento en tu pedido.</p></div>
-        <button type="button" onClick={() => setCartOpen(true)} className="brasa-campaign-cta"><ShoppingBag size={19} aria-hidden="true"/> Ver carrito · {formatPEN(subtotal)}</button>
+        <div className="brasa-promo-title"><Flame size={26} aria-hidden="true"/><h1>Promociones <span>BRASA</span></h1></div>
+        <button type="button" onClick={() => setCartOpen(true)} className="brasa-campaign-cta"><ShoppingBag size={19} aria-hidden="true"/> Carrito · {formatPEN(subtotal)}</button>
       </header>
       <section aria-labelledby="brasa-offers-title">
-        <h2 id="brasa-offers-title" className="brasa-promo-section-title">Combos y ofertas <small>{offers.length} disponibles</small></h2>
+        <h2 id="brasa-offers-title" className="brasa-promo-section-title">Promos exclusivas <small>{offers.length} disponibles</small></h2>
         {offers.length ? <div className="brasa-promo-grid">{offers.map(p => <ProductCard key={p.id} product={p}/>)}</div> : <p className="brasa-promo-empty">No hay ofertas disponibles por el momento.</p>}
       </section>
       <section aria-labelledby="brasa-coupons-title">
