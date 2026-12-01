@@ -22,7 +22,8 @@ export const StoreHeader: React.FC = () => {
     ? customers.find((c) => c.id === activeCustomerId)
     : null;
 
-  const isMenuActive = location.pathname === '/menu';
+  const isPromoActive = location.pathname === '/menu' && new URLSearchParams(location.search).get('cat') === 'promociones';
+  const isMenuActive = location.pathname === '/menu' && !isPromoActive;
   const isHomeActive = location.pathname === '/';
 
   return (
@@ -73,9 +74,9 @@ export const StoreHeader: React.FC = () => {
             >
               <Utensils className="inline w-4 h-4 text-[#FF651D] mr-1" aria-hidden="true"/> Carta
             </Link>
-            <Link to="/menu?cat=promociones" className="hover:text-white whitespace-nowrap"><Tag className="inline w-4 h-4 text-[#FF651D] mr-1" aria-hidden="true"/>Promociones</Link>
-            <Link to="/locales" className="hover:text-white whitespace-nowrap"><MapPin className="inline w-4 h-4 text-[#FF651D] mr-1" aria-hidden="true"/>Locales</Link>
-            <Link to="/club" className="hover:text-white whitespace-nowrap"><Heart className="inline w-4 h-4 text-[#FF651D] mr-1" aria-hidden="true"/>Club Brasa</Link>
+            <Link to="/menu?cat=promociones" aria-current={isPromoActive ? "page" : undefined} className={`hover:text-white whitespace-nowrap ${isPromoActive ? "text-white underline underline-offset-8 decoration-[#FF651D] decoration-2" : ""}`}><Tag className="inline w-4 h-4 text-[#FF651D] mr-1" aria-hidden="true"/>Promociones</Link>
+            <Link to="/locales" aria-current={location.pathname === "/locales" ? "page" : undefined} className={`hover:text-white whitespace-nowrap ${location.pathname === "/locales" ? "text-white underline underline-offset-8 decoration-[#FF651D] decoration-2" : ""}`}><MapPin className="inline w-4 h-4 text-[#FF651D] mr-1" aria-hidden="true"/>Locales</Link>
+            <Link to="/club" aria-current={location.pathname === "/club" ? "page" : undefined} className={`hover:text-white whitespace-nowrap ${location.pathname === "/club" ? "text-white underline underline-offset-8 decoration-[#FF651D] decoration-2" : ""}`}><Heart className="inline w-4 h-4 text-[#FF651D] mr-1" aria-hidden="true"/>Club Brasa</Link>
             <Link
               to="/admin"
               className="hover:text-white transition-colors whitespace-nowrap shrink-0"
