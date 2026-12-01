@@ -22,7 +22,7 @@ export const HomePage: React.FC = () => {
   const [slide, setSlide] = useState(0);
   const activeBranches = useMemo(() => branches.filter(b => b.active), [branches]);
   const selectedBranch = activeBranches.find(b => b.id === selectedBranchId) || activeBranches[0];
-  const campaigns = useMemo(() => banners.filter(b => b.active), [banners]);
+  const campaigns = useMemo(() => banners.filter(b => b.active).sort((a,b) => Number(b.id === 'ban-hero') - Number(a.id === 'ban-hero')), [banners]);
   const current = campaigns[slide % Math.max(campaigns.length, 1)];
   useEffect(() => { setSlide(0); }, [campaigns.length]);
   const searchMatches = useMemo(() => {
@@ -43,7 +43,7 @@ export const HomePage: React.FC = () => {
       {/* Order Context Bar: Delivery/Pickup + Branch + Smart Search */}
       <section
         aria-label="Configuración de entrega y buscador"
-        className="bg-[#171210] border-b border-white/10"
+        className="brasa-order-context bg-[#171210] border-b border-white/10"
       >
         <div className="max-w-7xl mx-auto px-4 sm:px-6 py-3 flex flex-col lg:flex-row items-stretch lg:items-center justify-between gap-3">
           <div className="flex flex-wrap items-center gap-3">
@@ -154,10 +154,11 @@ export const HomePage: React.FC = () => {
       <div className="brasa-campaign-image"><OptimizedImage key={current.id} src={current.image} alt="" priority className="w-full h-full object-cover"/></div>
       <div className="brasa-campaign-copy" key={current.id}>
         <p className="brasa-campaign-kicker"><Flame aria-hidden="true" size={19}/> {current.badgeText} · {selectedBranch?.district || 'Lima'}</p>
-        <h1>{current.title}</h1>
+        <h1>{current.title.replace(/\s+a\s+S\/\s*[\d.,]+\s*$/i, "")}</h1>
         <p className="brasa-campaign-subtitle">{current.subtitle}</p>
-        <Link className="brasa-campaign-cta" to={`/menu?cat=${current.targetCategory}`}>{current.ctaLabel} <ArrowRight aria-hidden="true"/></Link>
+        <div className="brasa-campaign-actions"><Link className="brasa-campaign-cta" to={`/menu?cat=${current.targetCategory}`}>{current.ctaLabel} <ArrowRight aria-hidden="true"/></Link><Link className="brasa-campaign-secondary" to="/menu?cat=promociones">Ver promociones</Link></div>
       </div>
+      {current.title.match(/S\/\s*[\d.,]+/) && <aside className="brasa-campaign-price"><span>Precio de campaña</span><strong>{current.title.match(/S\/\s*[\d.,]+/)?.[0]}</strong></aside>}
       {campaigns.length > 1 && <>
         <button className="brasa-campaign-prev" aria-label="Campaña anterior" onClick={() => setSlide((slide + campaigns.length - 1) % campaigns.length)}><ChevronLeft/></button>
         <button className="brasa-campaign-next" aria-label="Campaña siguiente" onClick={() => setSlide((slide + 1) % campaigns.length)}><ChevronRight/></button>
@@ -165,7 +166,7 @@ export const HomePage: React.FC = () => {
       </>}
     </section> : <section className="brasa-campaign-empty"><h1>BRASA BURGER</h1><Link className="brasa-campaign-cta" to="/menu">Ver carta <ArrowRight/></Link></section>}
     <nav className="brasa-campaign-categories" aria-label="Accesos a la carta">
-      {CATEGORY_DEFINITIONS.map(cat => <Link key={cat.id} to={`/menu?cat=${cat.id}`}><Flame size={16} aria-hidden="true"/>{cat.shortLabel}</Link>)}
+      {CATEGORY_DEFINITIONS.filter(cat => ["promociones","clasicas","premium","personales","familiares","pollo"].includes(cat.id)).map(cat => <Link key={cat.id} to={`/menu?cat=${cat.id}`}><Flame size={16} aria-hidden="true"/>{cat.shortLabel}</Link>)}
     </nav>
     <footer className="brasa-campaign-footer"><span>BRASA BURGER · Parrilla al carbón</span><Link to="/admin">Administración demo</Link><Link to="/kds">Cocina</Link><span>HONKO Software · Demo</span></footer>
   </main>;
