@@ -335,3 +335,30 @@
 .brasa-location-actions>a:not(.brasa-campaign-cta){color:#ffad62;font-size:13px;font-weight:700}
 .brasa-location-empty{padding:18px;border:1px solid #67452e;border-radius:12px;color:#d8c3b2}
 @media(max-width:800px){.brasa-locations-layout{grid-template-columns:1fr}.brasa-location-list{max-height:260px}.brasa-locations-heading{flex-wrap:wrap}.brasa-locations{padding-bottom:80px}}
+
+/* Separate business workspace — not the consumer storefront. */
+.brasa-admin{background:#f3f5f8;color:#172033}
+.brasa-admin-sidebar{background:#17202d}
+.brasa-admin-sidebar nav button{font-size:13px;min-height:39px}
+.brasa-admin-sidebar nav button[aria-current=page]{background:#ff651d;color:#fff}
+.brasa-admin-topbar{min-height:58px;padding:10px 22px}
+.brasa-admin-main{max-width:1700px;padding:20px;display:flex;flex-direction:column;gap:16px}
+.brasa-admin-main>*{margin-top:0!important;margin-bottom:0!important}
+.brasa-admin-kpis{gap:12px}
+.brasa-admin-kpis>div{padding:14px;border-color:#e1e6ee;border-radius:12px;box-shadow:0 2px 5px #18233405}
+.brasa-admin-kpis>div>p:nth-child(2){font-family:inherit;letter-spacing:-.025em}
+.brasa-admin-charts{gap:14px}
+.brasa-admin-charts>div{min-width:0;padding:16px;border-color:#e1e6ee}
+.brasa-admin-charts>div>div{height:clamp(150px,23vh,260px)}
+.brasa-admin-activity{display:grid;grid-template-columns:1.35fr 1fr;gap:14px}
+.brasa-admin-panel{background:#fff;border:1px solid #e1e6ee;border-radius:12px;padding:12px 15px;min-width:0}
+.brasa-admin-panel-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:6px}
+.brasa-admin-panel-head h2{font-size:14px;font-weight:800}
+.brasa-admin-panel-head button{font-size:12px;font-weight:700;color:#b7470e;cursor:pointer}
+.brasa-admin-order-row{display:flex;align-items:center;justify-content:space-between;gap:10px;border-top:1px solid #edf0f4;padding:8px 0;font-size:12px}
+.brasa-admin-order-row small{display:block;color:#64748b;font-size:11px;margin-top:2px}
+.brasa-admin-status{background:#f1f5f9;color:#475569;border-radius:6px;padding:4px 7px;font-size:11px}
+.brasa-admin-main table th{background:#f8fafc;color:#475569;font-weight:700}
+.brasa-admin-main table td,.brasa-admin-main table th{padding-top:10px;padding-bottom:10px}
+@media(min-width:1024px){.brasa-admin-sidebar{width:224px;position:sticky;top:0;height:100dvh}.brasa-admin-sidebar nav{overflow-y:auto}.brasa-admin-topbar{position:sticky;top:0;z-index:20}}
+@media(max-width:800px){.brasa-admin-activity{grid-template-columns:1fr}.brasa-admin-main{padding:12px}.brasa-admin-topbar{padding:12px}}
