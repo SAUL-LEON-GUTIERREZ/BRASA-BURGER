@@ -256,3 +256,25 @@
 .brasa-tracking-panel [class*="bg-[#FFF4E3]"]{background:#44301d}
 .brasa-tracking-panel [class*="border-[#181818]"],.brasa-tracking-panel [class*="divide-[#181818]"]{border-color:#62432e}
 @media(max-width:700px){.brasa-loyalty-inner{grid-template-columns:1fr;gap:18px}.brasa-loyalty-tiers{grid-template-columns:1fr}.brasa-promo-feature>div{max-width:95%;padding:14px}.brasa-promo-feature:before{background:linear-gradient(90deg,#21130cf5,#21130caa)}.brasa-tracking,.brasa-loyalty{padding-bottom:75px}}
+
+.brasa-promotions{min-height:70vh;padding-bottom:24px}
+.brasa-promotions-heading{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:22px 0;background:radial-gradient(ellipse at 65% 0%,#7d361d35,transparent 65%)}
+.brasa-promotions-heading p:first-child{display:flex;align-items:center;gap:7px;color:#ff9b42;font-weight:800;font-size:12px;letter-spacing:.08em}
+.brasa-promotions-heading h1{font-size:clamp(30px,3.2vw,50px);font-weight:900;line-height:1.12;margin:6px 0}
+.brasa-promotions-heading h1 span{color:#ff8529}
+.brasa-promotions-heading p:last-child{font-size:14px;color:#d8c8ba}
+.brasa-promo-section-title{display:flex;align-items:center;gap:12px;font-size:20px;font-weight:800;margin:14px 0 10px}
+.brasa-promo-section-title small{font-size:12px;color:#ffb773;font-weight:600}
+.brasa-promo-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.brasa-coupon-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.brasa-coupon{display:flex;flex-direction:column;gap:8px;padding:15px;border:1px dashed #95603d;border-radius:14px;background:linear-gradient(135deg,#302016,#1b1410)}
+.brasa-coupon>div{display:flex;gap:8px;align-items:center;color:#ffb35e}
+.brasa-coupon strong{font-size:20px}
+.brasa-coupon p,.brasa-coupon small{color:#e0cdbd;font-size:13px}
+.brasa-coupon code{font-weight:800;letter-spacing:.08em;color:#fff4e3}
+.brasa-coupon button{margin-top:auto;background:#ff7b22;color:#1c1008;border-radius:8px;padding:9px;font-size:13px;font-weight:800;cursor:pointer}
+.brasa-coupon button:disabled{background:#463a31;color:#d5c6b7;cursor:not-allowed}
+.brasa-promo-empty{padding:20px;border:1px solid #62432d;border-radius:12px;color:#d5c6b7}
+.brasa-promo-back{display:inline-block;margin-top:18px;color:#ffb15e;font-size:14px;font-weight:700}
+@media(max-width:850px){.brasa-promo-grid,.brasa-coupon-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.brasa-promotions{padding-bottom:80px}}
+@media(max-width:600px){.brasa-promotions-heading{align-items:flex-start;flex-direction:column}.brasa-promo-grid,.brasa-coupon-grid{grid-template-columns:1fr}}
