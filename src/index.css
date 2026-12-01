@@ -209,3 +209,50 @@
 .brasa-cart-drawer .brasa-cart-summary > button {background:linear-gradient(105deg,#ffab40,#ff651d);color:#190e08;}
 .brasa-cart-drawer .brasa-cart-items button:hover {filter:brightness(1.12);}
 .brasa-cart-drawer .brasa-cart-items [class*="text-emerald-"],.brasa-cart-drawer .brasa-cart-summary [class*="text-emerald-"] {color:#86dfab;}
+
+/* Promotions */
+.brasa-promo-feature{position:relative;isolation:isolate;overflow:hidden;border:1px solid #64432f;border-radius:14px;margin:0 0 10px;min-height:154px;display:flex;align-items:center;background:#21130c}
+.brasa-promo-image{position:absolute;inset:0 0 0 35%;height:100%;width:65%;object-fit:cover;object-position:center;z-index:-2}
+.brasa-promo-feature:before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#21130c 8%,#21130ce8 33%,transparent 85%);z-index:-1}
+.brasa-promo-feature>div{padding:16px 24px;max-width:65%}
+.brasa-promo-feature span{color:#ffb45c;font-size:12px;font-weight:800;text-transform:uppercase}
+.brasa-promo-feature h2{font-weight:900;font-size:clamp(22px,2.3vw,38px);line-height:1.1;margin:5px 0}
+.brasa-promo-feature p{color:#e3cebc;font-size:13px}
+.brasa-promo-feature a{display:inline-block;margin-top:9px;color:#ffac55;font-size:13px;font-weight:800;text-decoration:underline;text-underline-offset:4px}
+/* Club Brasa */
+.brasa-loyalty{background:radial-gradient(ellipse at 80% 10%,#6c32174d,transparent 60%),#100d0b;color:#fff4e3;padding:clamp(24px,4vw,60px) 24px;min-height:70vh}
+.brasa-loyalty-inner{max-width:1150px;margin:auto;display:grid;grid-template-columns:1fr 1fr;gap:30px;align-items:center}
+.brasa-loyalty-intro h1{font-size:clamp(40px,6vw,76px);font-weight:900;line-height:1.05;letter-spacing:-.04em}
+.brasa-loyalty-intro h1 span{color:#ff8b2c}
+.brasa-loyalty-intro>p:not(:first-child){color:#ddc9b9;margin:15px 0 24px;max-width:38ch}
+.brasa-membership{border:1px solid #b77b39;border-radius:22px;padding:24px;background:radial-gradient(ellipse at 95% 0%,#a65122,transparent 60%),linear-gradient(130deg,#30190f,#120e0a);box-shadow:0 12px 35px #0007}
+.brasa-membership svg{color:#ffb84f}
+.brasa-membership-level{font-size:30px;font-weight:900;color:#ffbd66;margin-top:20px}
+.brasa-membership-points{display:flex;align-items:baseline;gap:10px;margin-top:10px}
+.brasa-membership-points strong{font-size:42px;font-weight:900}
+.brasa-membership-points span,.brasa-membership>p:last-child{font-size:12px;color:#e0cbb7}
+.brasa-membership-progress{height:7px;background:#ffffff26;border-radius:8px;overflow:hidden;margin:10px 0}
+.brasa-membership-progress span{display:block;background:#ff9833;height:100%;border-radius:8px}
+.brasa-loyalty-tiers{grid-column:1/-1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.brasa-loyalty-tiers article{background:#1e1510;border:1px solid #62432d;border-radius:14px;padding:18px}
+.brasa-loyalty-tiers article[data-active=true]{border-color:#ff9a32;background:#3b2112}
+.brasa-loyalty-tiers svg{color:#ffab4b;margin-bottom:8px}
+.brasa-loyalty-tiers h2{font-size:23px;font-weight:800}
+.brasa-loyalty-tiers small{color:#ffba72}
+.brasa-loyalty-tiers p{font-size:13px;color:#e0cbb7;margin-top:8px}
+/* Order tracking */
+.brasa-tracking{background:#100d0b;color:#fff4e3}
+.brasa-tracking-hero{background:linear-gradient(140deg,#382014,#1c140f);border:1px solid #805333}
+.brasa-tracking-steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:8px}
+.brasa-tracking-steps li{position:relative;min-width:0}
+.brasa-step-number{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;margin:8px 0;background:#ffffff19;font-weight:800}
+.brasa-tracking-steps li[data-status=active]{box-shadow:0 0 18px #ff651d22}
+.brasa-tracking-steps li[data-status=active] .brasa-step-number{background:#ff791f;color:#160d07}
+.brasa-tracking-steps li[data-status=done] .brasa-step-number{background:#24623b;color:#dcffe5}
+.brasa-tracking-panel{background:#211710;border-color:#65432e}
+.brasa-tracking-panel [class*="text-[#181818]"],.brasa-tracking-panel [class*="text-neutral-"],.brasa-tracking-map>h2{color:#f3e0d0}
+.brasa-tracking-panel [class*="text-emerald-"]{color:#9de3b2}
+.brasa-tracking-panel [class*="text-[#B91C1C]"]{color:#ff9c8d}
+.brasa-tracking-panel [class*="bg-[#FFF4E3]"]{background:#44301d}
+.brasa-tracking-panel [class*="border-[#181818]"],.brasa-tracking-panel [class*="divide-[#181818]"]{border-color:#62432e}
+@media(max-width:700px){.brasa-loyalty-inner{grid-template-columns:1fr;gap:18px}.brasa-loyalty-tiers{grid-template-columns:1fr}.brasa-promo-feature>div{max-width:95%;padding:14px}.brasa-promo-feature:before{background:linear-gradient(90deg,#21130cf5,#21130caa)}.brasa-tracking,.brasa-loyalty{padding-bottom:75px}}
