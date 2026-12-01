@@ -3,7 +3,6 @@ import React, { useEffect, useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ErrorBoundary } from '../components/ErrorBoundary';
 import { LimaBranchesMap } from '../components/LimaBranchesMap';
-import { MapsGroundingAdvisor } from '../components/MapsGroundingAdvisor';
 import { OptimizedImage } from '../components/OptimizedImage';
 import { CATEGORY_DEFINITIONS } from '../config/brand.config';
 import { useAppStore } from '../store/useAppStore';
@@ -176,95 +175,40 @@ export const LocationsPage: React.FC = () => {
   const branches = useAppStore(s => s.branches);
   const selectedBranchId = useAppStore(s => s.selectedBranchId);
   const setSelectedBranchId = useAppStore(s => s.setSelectedBranchId);
+  const [query, setQuery] = useState('');
   const activeBranches = useMemo(() => branches.filter(b => b.active), [branches]);
   const selectedBranch = activeBranches.find(b => b.id === selectedBranchId) || activeBranches[0];
-  return <main className="bg-[#FFF4E3] py-10">
-      {/* Interactive Google Maps Branches & Grounding Guide */}
-      <section id="sucursales" className="max-w-7xl mx-auto px-4 sm:px-6 pb-16 space-y-8">
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
-          <div>
-            <p className="text-xs font-bold uppercase tracking-wider text-[#B91C1C]">
-              6 locales en Lima Metropolitana
-            </p>
-            <h2 className="text-2xl sm:text-3xl font-extrabold text-[#181818]">
-              Mapa interactivo de sucursales y zonas de reparto
-            </h2>
-          </div>
-          <p className="text-xs text-neutral-600">
-            Haz clic en un pin del mapa o elige una sede para actualizar tiempos y tarifa de envío.
-          </p>
-        </div>
-
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-          <div className="lg:col-span-6 space-y-5">
-            {selectedBranch && (
-              <ErrorBoundary
-                fallback={
-                  <div className="rounded-2xl bg-[#181818] text-white p-6 border border-white/10">
-                    <p className="text-xs font-bold text-[#FF651D] uppercase">Sede activa</p>
-                    <h3 className="mt-1 text-lg font-extrabold">{selectedBranch.name}</h3>
-                    <p className="mt-1 text-sm text-[#FFF4E3]/80">{selectedBranch.address}</p>
-                  </div>
-                }
-              >
-                <LimaBranchesMap
-                  branches={activeBranches}
-                  selectedBranch={selectedBranch}
-                  onSelectBranch={setSelectedBranchId}
-                />
-              </ErrorBoundary>
-            )}
-            {selectedBranch && (
-              <ErrorBoundary fallback={null}>
-                <MapsGroundingAdvisor selectedBranch={selectedBranch} />
-              </ErrorBoundary>
-            )}
-          </div>
-
-          <div className="lg:col-span-6 grid grid-cols-1 sm:grid-cols-2 gap-3.5">
-            {activeBranches.map((branch) => {
-              const isSelected = branch.id === selectedBranch?.id;
-              return (
-                <div
-                  key={branch.id}
-                  className={`p-4 rounded-xl border bg-white transition-all ${
-                    isSelected ? 'border-[#FF651D] shadow-sm' : 'border-[#181818]/10 hover:border-[#181818]/25'
-                  }`}
-                >
-                  <div className="flex items-start justify-between gap-2">
-                    <h3 className="text-sm font-bold text-[#181818]">{branch.name}</h3>
-                    <span className="font-mono text-xs font-bold text-[#FF651D] tabular-nums shrink-0">
-                      {branch.estimatedMinutes} min
-                    </span>
-                  </div>
-                  <p className="mt-1 text-xs text-neutral-600">{branch.address}</p>
-                  <div className="mt-2 flex items-center gap-1.5 text-xs text-neutral-500">
-                    <Clock className="w-3.5 h-3.5" aria-hidden="true" />
-                    <span>{branch.hours}</span>
-                  </div>
-                  <div className="mt-3 pt-2.5 border-t border-[#181818]/8 flex items-center justify-between">
-                    <span className="text-[11px] text-neutral-500 truncate pr-2">
-                      Reparto: {branch.zones.join(', ')}
-                    </span>
-                    <button
-                      type="button"
-                      onClick={() => setSelectedBranchId(branch.id)}
-                      className={`text-xs font-bold shrink-0 cursor-pointer ${
-                        isSelected
-                          ? 'text-[#FF651D]'
-                          : 'text-[#181818] hover:text-[#FF651D]'
-                      }`}
-                    >
-                      {isSelected ? 'Sede activa' : 'Elegir sede'}
-                    </button>
-                  </div>
-                </div>
-              );
-            })}
-          </div>
-        </div>
-      </section>
-
+  const filtered = activeBranches.filter(b => (b.name+' '+b.district+' '+b.address+' '+b.zones.join(' ')).toLowerCase().includes(query.trim().toLowerCase()));
+  return <main className="brasa-locations">
+    <div className="brasa-locations-inner">
+      <header className="brasa-locations-heading">
+        <div><h1><MapPin aria-hidden="true"/> Nuestros <span>locales</span></h1><p>{activeBranches.length} sedes activas · Lima Metropolitana · Demo</p></div>
+        <label className="brasa-location-search"><Search size={18} aria-hidden="true"/><input type="search" aria-label="Buscar sede o distrito" placeholder="Buscar sede o distrito" value={query} onChange={e=>setQuery(e.target.value)}/></label>
+      </header>
+      <div className="brasa-locations-layout">
+        <section className="brasa-location-list" aria-label="Sucursales disponibles">
+          {filtered.map(branch => <button type="button" key={branch.id} aria-pressed={branch.id===selectedBranch?.id} onClick={()=>setSelectedBranchId(branch.id)} className="brasa-location-card">
+            <MapPin size={20} aria-hidden="true"/>
+            <div><strong>{branch.name}</strong><small>{branch.address}</small><small><Clock size={13} aria-hidden="true"/> {branch.hours}</small></div>
+            <div className="brasa-location-time"><strong>{branch.estimatedMinutes} min</strong><small>{branch.id===selectedBranch?.id?'Seleccionada':'Elegir sede'}</small></div>
+          </button>)}
+          {!filtered.length && <p className="brasa-location-empty">No encontramos locales para esta búsqueda.</p>}
+        </section>
+        <section className="brasa-location-map" aria-label="Mapa y detalles de sede">
+          {selectedBranch ? <>
+            <ErrorBoundary fallback={<div className="brasa-location-empty">Mapa no disponible. Consulta la dirección de la sede debajo.</div>}>
+              <LimaBranchesMap branches={activeBranches} selectedBranch={selectedBranch} onSelectBranch={setSelectedBranchId} heightClassName="brasa-location-map-height"/>
+            </ErrorBoundary>
+            <div className="brasa-location-details">
+              <div><h2>{selectedBranch.name}</h2><p>{selectedBranch.address}</p></div>
+              <div className="brasa-location-metrics"><span><Truck size={16} aria-hidden="true"/> Envío base <strong>{formatPEN(selectedBranch.deliveryFee)}</strong></span><span>Pedido mínimo <strong>{formatPEN(selectedBranch.minOrder)}</strong></span></div>
+              <p className="brasa-location-zones">Cobertura: {selectedBranch.zones.join(', ')}</p>
+              <div className="brasa-location-actions"><Link to="/menu" className="brasa-campaign-cta" onClick={()=>setSelectedBranchId(selectedBranch.id)}>Pedir en esta sede <ArrowRight size={17}/></Link><a href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(selectedBranch.lat+','+selectedBranch.lng)}`} target="_blank" rel="noopener noreferrer">Cómo llegar ↗</a></div>
+            </div>
+          </> : <p className="brasa-location-empty">No hay sedes activas.</p>}
+        </section>
+      </div>
+    </div>
   </main>;
 };
 
