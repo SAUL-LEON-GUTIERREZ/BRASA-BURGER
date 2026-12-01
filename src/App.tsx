@@ -16,7 +16,7 @@ import { WhatsAppFloatingButton } from './components/WhatsAppFloatingButton';
 import { AdminPage } from './pages/AdminPage';
 import { CatalogPage } from './pages/CatalogPage';
 import { CheckoutPage } from './pages/CheckoutPage';
-import { HomePage } from './pages/HomePage';
+import { HomePage, LocationsPage, LoyaltyPage } from './pages/HomePage';
 import { KdsPage } from './pages/KdsPage';
 import { OrderTrackingPage } from './pages/OrderTrackingPage';
 
@@ -57,6 +57,8 @@ const AppShell: React.FC = () => {
         <Routes>
           <Route path="/" element={<HomePage />} />
           <Route path="/menu" element={<CatalogPage />} />
+          <Route path="/locales" element={<LocationsPage />} />
+          <Route path="/club" element={<LoyaltyPage />} />
           <Route path="/checkout" element={<CheckoutPage />} />
           <Route path="/pedido/:orderId" element={<OrderTrackingPage />} />
           <Route path="/admin" element={<AdminPage />} />
@@ -65,7 +67,7 @@ const AppShell: React.FC = () => {
         </Routes>
       </div>
 
-      {!isOperationalView && <StoreFooter />}
+      {!isOperationalView && location.pathname !== "/" && <StoreFooter />}
       {!isOperationalView && <WhatsAppFloatingButton />}
 
       <CartDrawer />
