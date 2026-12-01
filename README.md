@@ -20,6 +20,7 @@
 ## Índice
 
 - [Descripción del proyecto](#descripción-del-proyecto)
+- [Vista general del sistema](#vista-general-del-sistema)
 - [Galería gastronómica](#galería-gastronómica)
 - [Entornos y rutas](#entornos-y-rutas)
 - [Funcionalidades](#funcionalidades)
@@ -37,6 +38,29 @@ BRASA BURGER es un proyecto demostrativo de comercio electrónico para hamburgue
 La propuesta visual combina fotografía gastronómica, negro carbón, naranja fuego y tonos cálidos en la tienda; el entorno administrativo utiliza una interfaz clara y corporativa. El catálogo inicial incluye 34 productos, nueve categorías y seis sucursales ficticias en Lima Metropolitana.
 
 **No es una tienda operativa que acepte pagos reales ni un sistema administrativo protegido por autenticación de servidor.**
+
+## Vista general del sistema
+
+<img src="docs/images/entornos.svg" width="100%" alt="Esquema ilustrativo de la tienda, administración y cocina KDS"/>
+
+| Cliente | Administrador | Cocina |
+|---|---|---|
+| Compra y personaliza | Gestiona catálogo y operación | Organiza la preparación |
+| Interfaz comercial | Interfaz corporativa | Interfaz operativa |
+| Carrito y seguimiento | Indicadores y reportes | Estados y prioridades |
+
+El gráfico es una ilustración de la estructura de las interfaces, no una captura real del navegador.
+
+### Recorrido de demostración
+
+1. Abrir la tienda y elegir una sucursal.
+2. Entrar a Carta, personalizar un producto y añadirlo al carrito.
+3. Consultar Promociones y aplicar un cupón compatible con el subtotal.
+4. Completar el checkout con datos ficticios y un método de pago simulado.
+5. Abrir Cocina KDS y cambiar el estado del pedido.
+6. Consultar el seguimiento y revisar los indicadores en Administración.
+
+Ejecutar el recorrido en la misma instancia de la demo; la persistencia es local, no un backend compartido entre dispositivos.
 
 ## Galería gastronómica
 
