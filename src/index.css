@@ -48,3 +48,29 @@
   background-color: rgba(24, 24, 24, 0.2);
   border-radius: 9999px;
 }
+
+/* Campaign storefront — isolated from administrative screens */
+.brasa-campaign-home {color:#fff4e3;background:#120e0b;min-height:calc(100svh - 100px);display:flex;flex-direction:column}
+.brasa-campaign {position:relative;isolation:isolate;overflow:hidden;flex:1;min-height:clamp(380px,58svh,900px);display:flex;align-items:center;background:radial-gradient(ellipse at 75% 70%,#75310f,#1a100b 60%,#0d0908)}
+.brasa-campaign-image {position:absolute;inset:0 0 0 38%;z-index:-2}
+.brasa-campaign-image img {object-position:center;display:block}
+.brasa-campaign:before {content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#0d0908 0%,#140b08 29%,#140b08e8 38%,#140b0830 60%,transparent 100%)}
+.brasa-campaign-copy {width:min(48%,760px);padding:clamp(30px,5vw,100px);animation:brasa-campaign-in .45s ease-out}
+.brasa-campaign-kicker {display:flex;align-items:center;gap:8px;color:#ffae42;font-size:clamp(12px,1vw,17px);font-weight:800;text-transform:uppercase;letter-spacing:.09em;margin-bottom:18px}
+.brasa-campaign h1,.brasa-campaign-empty h1 {font-size:clamp(38px,5vw,100px);font-weight:900;letter-spacing:-.045em;line-height:.98;text-wrap:balance;text-shadow:0 4px 25px #0008}
+.brasa-campaign-subtitle {font-size:clamp(15px,1.25vw,24px);line-height:1.5;color:#f5dfca;margin:20px 0 26px;max-width:38ch}
+.brasa-campaign-cta {display:inline-flex;align-items:center;gap:18px;padding:14px 25px;border-radius:12px;background:linear-gradient(120deg,#ffc348,#ff7118);color:#231005;font-weight:900;box-shadow:0 8px 24px #ff651d44;transition:transform .2s}
+.brasa-campaign-cta:hover {transform:translateY(-2px)}
+.brasa-campaign-prev,.brasa-campaign-next {position:absolute;top:50%;transform:translateY(-50%);border:1px solid #fff5;border-radius:50%;padding:8px;background:#160c08c0;color:white;cursor:pointer}
+.brasa-campaign-prev {left:8px}.brasa-campaign-next {right:8px}
+.brasa-campaign-dots {position:absolute;bottom:16px;left:50%;display:flex;gap:9px;transform:translateX(-50%)}
+.brasa-campaign-dots button {width:12px;height:12px;border-radius:20px;background:#fff8;cursor:pointer}
+.brasa-campaign-dots button[aria-current] {width:24px;background:#ff651d}
+.brasa-campaign-categories {display:flex;justify-content:center;gap:10px;flex-wrap:wrap;padding:16px 24px;border-top:1px solid #ff651d44;background:#17110e}
+.brasa-campaign-categories a {display:inline-flex;align-items:center;gap:8px;padding:10px 16px;border:1px solid #6e4327;border-radius:999px;font-size:14px;font-weight:700;transition:background .2s}
+.brasa-campaign-categories a svg {color:#ffac35}
+.brasa-campaign-categories a:hover {background:#71320d;border-color:#ff8b27}
+.brasa-campaign-footer {display:flex;justify-content:center;flex-wrap:wrap;gap:12px 24px;padding:12px 20px;background:#100c0b;border-top:1px solid #fff1;color:#dbc5b1;font-size:12px}
+.brasa-campaign-empty {padding:60px 24px;flex:1}
+@keyframes brasa-campaign-in {from {opacity:.3;transform:translateY(8px)} to {opacity:1;transform:translateY(0)}}
+@media(max-width:767px) {.brasa-campaign-home {padding-bottom:60px}.brasa-campaign{min-height:0;display:block;padding-bottom:42px}.brasa-campaign-image{position:relative;inset:auto;height:clamp(220px,48vw,380px);z-index:0}.brasa-campaign:before{background:none}.brasa-campaign-copy{width:100%;padding:20px 28px}.brasa-campaign h1{font-size:clamp(32px,8vw,52px)}.brasa-campaign-categories{justify-content:flex-start;flex-wrap:nowrap;overflow-x:auto;padding:12px}.brasa-campaign-categories a{flex-shrink:0}.brasa-campaign-prev,.brasa-campaign-next{top:25%}}
