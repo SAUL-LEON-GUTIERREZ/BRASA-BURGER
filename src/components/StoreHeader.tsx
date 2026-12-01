@@ -77,12 +77,6 @@ export const StoreHeader: React.FC = () => {
             <Link to="/promociones" aria-current={isPromoActive ? "page" : undefined} className={`hover:text-white whitespace-nowrap ${isPromoActive ? "text-white underline underline-offset-8 decoration-[#FF651D] decoration-2" : ""}`}><Tag className="inline w-4 h-4 text-[#FF651D] mr-1" aria-hidden="true"/>Promociones</Link>
             <Link to="/locales" aria-current={location.pathname === "/locales" ? "page" : undefined} className={`hover:text-white whitespace-nowrap ${location.pathname === "/locales" ? "text-white underline underline-offset-8 decoration-[#FF651D] decoration-2" : ""}`}><MapPin className="inline w-4 h-4 text-[#FF651D] mr-1" aria-hidden="true"/>Locales</Link>
             <Link to="/club" aria-current={location.pathname === "/club" ? "page" : undefined} className={`hover:text-white whitespace-nowrap ${location.pathname === "/club" ? "text-white underline underline-offset-8 decoration-[#FF651D] decoration-2" : ""}`}><Heart className="inline w-4 h-4 text-[#FF651D] mr-1" aria-hidden="true"/>Club Brasa</Link>
-            <Link
-              to="/admin"
-              className="hover:text-white transition-colors whitespace-nowrap shrink-0"
-            >
-              Admin Demo
-            </Link>
           </nav>
 
           {/* Zone 3: Account + Cart CTA */}
@@ -136,9 +130,7 @@ export const StoreHeader: React.FC = () => {
         <Link to="/promociones" className="flex flex-col items-center justify-center py-1 px-2 hover:text-white">
           Promos
         </Link>
-        <Link to="/kds" className="flex flex-col items-center justify-center py-1 px-2 hover:text-white">
-          Cocina
-        </Link>
+        <Link to="/locales" className="flex flex-col items-center justify-center py-1 px-2 hover:text-white">Locales</Link>
       </nav>
 
       {accountOpen && <AccountModal onClose={() => setAccountOpen(false)} />}
