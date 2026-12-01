@@ -1,5 +1,5 @@
 import { Check, Flame, Minus, Plus, ShoppingBag, X } from 'lucide-react';
-import React, { useEffect, useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { useAppStore } from '../store/useAppStore';
 import { formatPEN } from '../utils/format';
 import { sanitizeText } from '../utils/security';
@@ -16,6 +16,7 @@ export const ProductModal: React.FC = () => {
     [products, productId]
   );
 
+  const dialogRef = useRef<HTMLDivElement>(null);
   const [variantId, setVariantId] = useState<string>('');
   const [removedIngredients, setRemovedIngredients] = useState<string[]>([]);
   const [selectedExtraIds, setSelectedExtraIds] = useState<string[]>([]);
@@ -34,11 +35,21 @@ export const ProductModal: React.FC = () => {
 
   useEffect(() => {
     if (!product) return;
+    const previous = document.activeElement as HTMLElement | null;
+    const overflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    dialogRef.current?.querySelector<HTMLElement>('button')?.focus();
     const onKey = (e: KeyboardEvent) => {
       if (e.key === 'Escape') setCustomizingProductId(null);
+      if (e.key !== 'Tab') return;
+      const nodes = Array.from(dialogRef.current?.querySelectorAll<HTMLElement>('button:not([disabled]), input:not([disabled]), [tabindex="0"]') || []);
+      const first = nodes[0], last = nodes[nodes.length-1];
+      if (!first || !last) return;
+      if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+      else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
     };
     window.addEventListener('keydown', onKey);
-    return () => window.removeEventListener('keydown', onKey);
+    return () => { window.removeEventListener('keydown', onKey); document.body.style.overflow = overflow; previous?.focus(); };
   }, [product, setCustomizingProductId]);
 
   if (!product) return null;
@@ -89,17 +100,18 @@ export const ProductModal: React.FC = () => {
   return (
     <div
       className="fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-[#181818]/75 p-0 sm:p-4"
+      ref={dialogRef}
       role="dialog"
       aria-modal="true"
       aria-labelledby="product-modal-title"
       onClick={() => setCustomizingProductId(null)}
     >
       <div
-        className="w-full max-w-2xl max-h-[92vh] bg-white rounded-t-2xl sm:rounded-2xl overflow-hidden flex flex-col shadow-2xl"
+        className="brasa-customizer w-full max-w-2xl max-h-[92vh] bg-white rounded-t-2xl sm:rounded-2xl overflow-hidden flex flex-col shadow-2xl"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Header image + close */}
-        <div className="relative h-56 sm:h-64 bg-[#181818] shrink-0">
+        <div className="brasa-customizer-visual relative h-56 sm:h-64 bg-[#181818] shrink-0">
           <OptimizedImage
             src={product.image}
             alt={product.name}
@@ -130,7 +142,7 @@ export const ProductModal: React.FC = () => {
         </div>
 
         {/* Scrollable Body */}
-        <div className="flex-1 overflow-y-auto p-5 space-y-6 scrollbar-thin">
+        <div className="brasa-customizer-options flex-1 overflow-y-auto p-5 space-y-6 scrollbar-thin">
           <p className="text-sm text-neutral-700 leading-relaxed">{product.description}</p>
 
           {/* Variants / Sizes */}
@@ -147,6 +159,7 @@ export const ProductModal: React.FC = () => {
                     <button
                       key={variant.id}
                       type="button"
+                      aria-pressed={active}
                       onClick={() => setVariantId(variant.id)}
                       className={`flex items-center justify-between p-3 rounded-xl border text-left transition-colors cursor-pointer ${
                         active
@@ -179,6 +192,7 @@ export const ProductModal: React.FC = () => {
                     <button
                       key={ing.id}
                       type="button"
+                      aria-pressed={included}
                       disabled={!ing.removable}
                       onClick={() => ing.removable && toggleIngredient(ing.name)}
                       className={`flex items-center justify-between px-3 py-2.5 rounded-lg border text-left text-sm transition-colors ${
@@ -221,6 +235,7 @@ export const ProductModal: React.FC = () => {
                     <button
                       key={extra.id}
                       type="button"
+                      aria-pressed={selected}
                       onClick={() => toggleExtra(extra.id)}
                       className={`flex items-center justify-between px-3 py-2.5 rounded-lg border text-left text-sm transition-colors cursor-pointer ${
                         selected
@@ -307,7 +322,7 @@ export const ProductModal: React.FC = () => {
         </div>
 
         {/* Sticky Footer Action */}
-        <div className="border-t border-[#181818]/10 bg-white px-5 py-4 flex items-center justify-between gap-4 shrink-0">
+        <div className="brasa-customizer-footer border-t border-[#181818]/10 bg-white px-5 py-4 flex items-center justify-between gap-4 shrink-0">
           <div className="flex items-center border border-[#181818]/15 rounded-xl overflow-hidden">
             <button
               type="button"
@@ -336,7 +351,7 @@ export const ProductModal: React.FC = () => {
           >
             <ShoppingBag className="w-4 h-4" aria-hidden="true" />
             <span>Agregar al carrito</span>
-            <span className="font-mono tabular-nums">· {formatPEN(lineTotal)}</span>
+            <span aria-live="polite" className="font-mono tabular-nums">· {formatPEN(lineTotal)}</span>
           </button>
         </div>
       </div>
