@@ -156,7 +156,7 @@ export const HomePage: React.FC = () => {
         <p className="brasa-campaign-kicker"><Flame aria-hidden="true" size={19}/> {current.badgeText} · {selectedBranch?.district || 'Lima'}</p>
         <h1>{current.title.replace(/\s+a\s+S\/\s*[\d.,]+\s*$/i, "")}</h1>
         <p className="brasa-campaign-subtitle">{current.subtitle}</p>
-        <div className="brasa-campaign-actions"><Link className="brasa-campaign-cta" to={`/menu?cat=${current.targetCategory}`}>{current.ctaLabel} <ArrowRight aria-hidden="true"/></Link><Link className="brasa-campaign-secondary" to="/menu?cat=promociones">Ver promociones</Link></div>
+        <div className="brasa-campaign-actions"><Link className="brasa-campaign-cta" to={current.targetCategory === "promociones" ? "/promociones" : `/menu?cat=${current.targetCategory}`}>{current.ctaLabel} <ArrowRight aria-hidden="true"/></Link><Link className="brasa-campaign-secondary" to="/promociones">Ver promociones</Link></div>
       </div>
       {current.title.match(/S\/\s*[\d.,]+/) && <aside className="brasa-campaign-price"><span>Precio de campaña</span><strong>{current.title.match(/S\/\s*[\d.,]+/)?.[0]}</strong></aside>}
       {campaigns.length > 1 && <>
