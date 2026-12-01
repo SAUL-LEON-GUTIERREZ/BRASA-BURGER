@@ -167,3 +167,45 @@
   .brasa-catalog .brasa-product-photo { height:auto; aspect-ratio: 1.65; }
   .brasa-catalog-tools { align-items:center; }
 }
+
+/* Product configuration and checkout drawer share the storefront palette. */
+.brasa-customizer {background:#1b1410;color:#fff4e3;border:1px solid #765039;max-height:92dvh;max-width:1050px;}
+.brasa-customizer-visual {min-width:0;}
+.brasa-customizer-options {min-height:0;padding:20px;display:flex;flex-direction:column;gap:18px;}
+.brasa-customizer-options > * {margin:0;}
+.brasa-customizer-options section h3,.brasa-customizer-options label,.brasa-customizer-options [class*="text-[#181818]"] {color:#fff4e3;}
+.brasa-customizer-options [class*="text-neutral-"] {color:#d6c2b2;}
+.brasa-customizer-options section button:not(:disabled),.brasa-customizer-options input {background:#241a14;color:#fff4e3;border-color:#70513a;}
+.brasa-customizer-options section button[aria-pressed="true"]:not(:disabled) {background:#59301a;border-color:#ff8a38;}
+.brasa-customizer-options section button[aria-pressed="false"]:not(:disabled) {background:#221913;border-color:#594235;}
+.brasa-customizer-options section button:disabled {background:#201a16;color:#b9aa9c;border-color:#45362c;}
+.brasa-customizer-options section [class*="bg-[#FFF4E3]"] {background:#271b14;border-color:#70513a;}
+.brasa-customizer-footer {background:#21160f;border-color:#765039;color:#fff4e3;padding:12px 20px;}
+.brasa-customizer-footer > div {border-color:#765039;}
+.brasa-customizer-footer > div button:hover {background:#58321b;}
+.brasa-customizer-footer > button {background:linear-gradient(105deg,#ffab40,#ff651d);color:#190e08;min-height:46px;}
+.brasa-customizer-footer > button:disabled {background:#65594e;color:#ddd;}
+@media(min-width:900px) {
+  .brasa-customizer {display:grid;grid-template-columns:40% 60%;grid-template-rows:minmax(0,1fr) auto;height:min(680px,90dvh);}
+  .brasa-customizer-visual {height:100%;grid-column:1;grid-row:1/3;}
+  .brasa-customizer-visual img {object-position:center;}
+  .brasa-customizer-options {grid-column:2;grid-row:1;}
+  .brasa-customizer-footer {grid-column:2;grid-row:2;}
+}
+@media(max-width:600px) {
+  .brasa-customizer-visual {height:clamp(135px,25dvh,220px);}
+  .brasa-customizer-options {padding:14px;}
+  .brasa-customizer-footer {padding:10px;gap:8px;}
+  .brasa-customizer-footer > button {padding:8px;flex-wrap:wrap;gap:4px;}
+}
+.brasa-cart-drawer {background:#1a130f;color:#fff4e3;max-width:460px;}
+.brasa-cart-drawer [class*="text-[#181818]"],.brasa-cart-drawer [class*="text-neutral-"] {color:#efe0d2;}
+.brasa-cart-drawer [class*="bg-white"],.brasa-cart-drawer [class*="bg-neutral-50"],.brasa-cart-drawer [class*="bg-[#FFF4E3]"] {background:#281d16;}
+.brasa-cart-drawer [class*="border-[#181818]"] {border-color:#674a35;}
+.brasa-cart-drawer input {background:#1b130e;color:#fff4e3;}
+.brasa-cart-drawer .brasa-cart-items {padding:14px;min-height:0;}
+.brasa-cart-drawer .brasa-cart-summary {padding:14px 18px;background:#21160f;}
+.brasa-cart-drawer .brasa-cart-summary > div:nth-last-of-type(1) {color:#ffae54;}
+.brasa-cart-drawer .brasa-cart-summary > button {background:linear-gradient(105deg,#ffab40,#ff651d);color:#190e08;}
+.brasa-cart-drawer .brasa-cart-items button:hover {filter:brightness(1.12);}
+.brasa-cart-drawer .brasa-cart-items [class*="text-emerald-"],.brasa-cart-drawer .brasa-cart-summary [class*="text-emerald-"] {color:#86dfab;}
