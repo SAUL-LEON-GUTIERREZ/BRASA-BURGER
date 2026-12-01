@@ -271,60 +271,32 @@ export const LocationsPage: React.FC = () => {
 export const LoyaltyPage: React.FC = () => {
   const activeCustomerId = useAppStore(s => s.activeCustomerId);
   const loginDemoCustomer = useAppStore(s => s.loginDemoCustomer);
-  return <main className="bg-[#FFF4E3]">
-      {/* Club Brasa Loyalty Program */}
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 py-14">
-        <div className="rounded-2xl bg-[#181818] text-white p-8 sm:p-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-          <div className="lg:col-span-7 space-y-4">
-            <div className="inline-flex items-center gap-2 text-xs font-bold text-[#FF651D]">
-              <Award className="w-4 h-4" aria-hidden="true" />
-              <span>Programa de fidelización Club Brasa</span>
-            </div>
-            <h2 className="text-2xl sm:text-3xl font-extrabold leading-tight">
-              Cada S/ 10 de consumo suma 10 puntos canjeables en tu próximo pedido.
-            </h2>
-            <p className="text-sm text-[#FFF4E3]/80 leading-relaxed max-w-xl">
-              Acumula puntos comprando por web, sube de nivel Carbón a Fuego o Leyenda y canjea descuentos directos desde tu carrito sin trámites.
-            </p>
-            <div className="pt-1 flex flex-wrap gap-3">
-              {!activeCustomerId ? (
-                <button
-                  type="button"
-                  onClick={() => loginDemoCustomer()}
-                  className="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-[#FF651D] text-white text-sm font-bold hover:bg-[#e55615] cursor-pointer"
-                >
-                  <Sparkles className="w-4 h-4" aria-hidden="true" />
-                  Activar cuenta Club Brasa (Demo)
-                </button>
-              ) : (
-                <Link
-                  to="/menu"
-                  className="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-[#FF651D] text-white text-sm font-bold hover:bg-[#e55615]"
-                >
-                  <Flame className="w-4 h-4" aria-hidden="true" />
-                  Usar mis puntos en el menú
-                </Link>
-              )}
-            </div>
-          </div>
-
-          <div className="lg:col-span-5 grid grid-cols-1 sm:grid-cols-3 lg:grid-cols-1 gap-3">
-            <div className="p-4 rounded-xl bg-white/5 border border-white/10">
-              <p className="text-xs font-bold text-[#FF651D]">Nivel Carbón (0–349 pts)</p>
-              <p className="mt-1 text-sm text-[#FFF4E3]/85">Acumulación base + cupón de bienvenida 15%.</p>
-            </div>
-            <div className="p-4 rounded-xl bg-white/5 border border-white/10">
-              <p className="text-xs font-bold text-[#FF651D]">Nivel Fuego (350–799 pts)</p>
-              <p className="mt-1 text-sm text-[#FFF4E3]/85">Canje inmediato en carrito + papas gratis en cumpleaños.</p>
-            </div>
-            <div className="p-4 rounded-xl bg-white/5 border border-white/10">
-              <p className="text-xs font-bold text-[#FF651D]">Nivel Leyenda (800+ pts)</p>
-              <p className="mt-1 text-sm text-[#FFF4E3]/85">Prioridad en cocina KDS y acceso anticipado a burgers de autor.</p>
-            </div>
-          </div>
-        </div>
+  const customers = useAppStore(s => s.customers);
+  const settings = useAppStore(s => s.settings);
+  const customer = customers.find(c => c.id === activeCustomerId);
+  const points = customer?.points ?? 0;
+  const level = points >= 800 ? 'Leyenda' : points >= 350 ? 'Fuego' : 'Carbón';
+  const next = points < 350 ? 350 : 800;
+  const progress = Math.min(100, points / next * 100);
+  return <main className="brasa-loyalty">
+    <div className="brasa-loyalty-inner">
+      <section className="brasa-loyalty-intro">
+        <p className="brasa-campaign-kicker"><Award size={20} aria-hidden="true"/> Programa de fidelización · Demo</p>
+        <h1>Club <span>Brasa</span></h1>
+        <p>Cada pedido te acerca a nuevas recompensas. Acumula puntos y canjéalos desde tu carrito.</p>
+        {customer ? <Link to="/menu" className="brasa-campaign-cta">Explorar la carta <ArrowRight/></Link> : <button type="button" onClick={() => loginDemoCustomer()} className="brasa-campaign-cta">Activar cuenta demo <ArrowRight/></button>}
       </section>
-
-
+      <section className="brasa-membership" aria-label="Membresía">
+        <div className="flex justify-between items-center"><strong>BRASA BURGER</strong><Flame size={30} aria-hidden="true"/></div>
+        <p className="brasa-membership-level">{customer ? level : 'Tu membresía'}</p>
+        <p>{customer?.name ?? 'Invitado'}</p>
+        <div className="brasa-membership-points"><strong>{points}</strong><span>puntos acumulados</span></div>
+        <div className="brasa-membership-progress" role="progressbar" aria-label="Progreso al nivel superior" aria-valuenow={Math.round(progress)}><span style={{width:progress+'%'}}/></div>
+        <p>{points >= 800 ? 'Nivel máximo alcanzado' : 'Próximo nivel: '+next+' puntos'}</p>
+      </section>
+      <section className="brasa-loyalty-tiers" aria-label="Niveles">
+        {[{name:'Carbón',range:'0–349 puntos',detail:'Acumula '+settings.pointsPer10Soles+' puntos por cada S/ 10 de consumo.'},{name:'Fuego',range:'350–799 puntos',detail:'Canjea puntos en el carrito según las condiciones disponibles.'},{name:'Leyenda',range:'800 puntos o más',detail:'El nivel más alto de Club Brasa.'}].map(t => <article key={t.name} data-active={!!customer && level === t.name}><Sparkles aria-hidden="true"/><h2>{t.name}</h2><small>{t.range}</small><p>{t.detail}</p></article>)}
+      </section>
+    </div>
   </main>;
 };
