@@ -48,3 +48,317 @@
   background-color: rgba(24, 24, 24, 0.2);
   border-radius: 9999px;
 }
+
+/* Campaign storefront — isolated from administrative screens */
+.brasa-campaign-home {color:#fff4e3;background:#120e0b;min-height:calc(100svh - 100px);display:flex;flex-direction:column}
+.brasa-campaign {position:relative;isolation:isolate;overflow:hidden;flex:1;min-height:clamp(380px,58svh,900px);display:flex;align-items:center;background:radial-gradient(ellipse at 75% 70%,#75310f,#1a100b 60%,#0d0908)}
+.brasa-campaign-image {position:absolute;inset:0 0 0 38%;z-index:-2}
+.brasa-campaign-image img {object-position:center;display:block}
+.brasa-campaign:before {content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#0d0908 0%,#140b08 29%,#140b08e8 38%,#140b0830 60%,transparent 100%)}
+.brasa-campaign-copy {width:min(48%,760px);padding:clamp(30px,5vw,100px);animation:brasa-campaign-in .45s ease-out}
+.brasa-campaign-kicker {display:flex;align-items:center;gap:8px;color:#ffae42;font-size:clamp(12px,1vw,17px);font-weight:800;text-transform:uppercase;letter-spacing:.09em;margin-bottom:18px}
+.brasa-campaign h1,.brasa-campaign-empty h1 {font-size:clamp(38px,5vw,100px);font-weight:900;letter-spacing:-.045em;line-height:.98;text-wrap:balance;text-shadow:0 4px 25px #0008}
+.brasa-campaign-subtitle {font-size:clamp(15px,1.25vw,24px);line-height:1.5;color:#f5dfca;margin:20px 0 26px;max-width:38ch}
+.brasa-campaign-cta {display:inline-flex;align-items:center;gap:18px;padding:14px 25px;border-radius:12px;background:linear-gradient(120deg,#ffc348,#ff7118);color:#231005;font-weight:900;box-shadow:0 8px 24px #ff651d44;transition:transform .2s}
+.brasa-campaign-cta:hover {transform:translateY(-2px)}
+.brasa-campaign-prev,.brasa-campaign-next {position:absolute;top:50%;transform:translateY(-50%);border:1px solid #fff5;border-radius:50%;padding:8px;background:#160c08c0;color:white;cursor:pointer}
+.brasa-campaign-prev {left:8px}.brasa-campaign-next {right:8px}
+.brasa-campaign-dots {position:absolute;bottom:16px;left:50%;display:flex;gap:9px;transform:translateX(-50%)}
+.brasa-campaign-dots button {width:12px;height:12px;border-radius:20px;background:#fff8;cursor:pointer}
+.brasa-campaign-dots button[aria-current] {width:24px;background:#ff651d}
+.brasa-campaign-categories {display:flex;justify-content:center;gap:10px;flex-wrap:wrap;padding:16px 24px;border-top:1px solid #ff651d44;background:#17110e}
+.brasa-campaign-categories a {display:inline-flex;align-items:center;gap:8px;padding:10px 16px;border:1px solid #6e4327;border-radius:999px;font-size:14px;font-weight:700;transition:background .2s}
+.brasa-campaign-categories a svg {color:#ffac35}
+.brasa-campaign-categories a:hover {background:#71320d;border-color:#ff8b27}
+.brasa-campaign-footer {display:flex;justify-content:center;flex-wrap:wrap;gap:12px 24px;padding:12px 20px;background:#100c0b;border-top:1px solid #fff1;color:#dbc5b1;font-size:12px}
+.brasa-campaign-empty {padding:60px 24px;flex:1}
+@keyframes brasa-campaign-in {from {opacity:.3;transform:translateY(8px)} to {opacity:1;transform:translateY(0)}}
+@media(max-width:767px) {.brasa-campaign-home {padding-bottom:60px}.brasa-campaign{min-height:0;display:block;padding-bottom:42px}.brasa-campaign-image{position:relative;inset:auto;height:clamp(220px,48vw,380px);z-index:0}.brasa-campaign:before{background:none}.brasa-campaign-copy{width:100%;padding:20px 28px}.brasa-campaign h1{font-size:clamp(32px,8vw,52px)}.brasa-campaign-categories{justify-content:flex-start;flex-wrap:nowrap;overflow-x:auto;padding:12px}.brasa-campaign-categories a{flex-shrink:0}.brasa-campaign-prev,.brasa-campaign-next{top:25%}}
+
+/* Compact advertising composition, rather than a generic split hero. */
+.brasa-campaign-home {min-height:0;}
+.brasa-campaign-home .brasa-order-context > div {padding-top:6px;padding-bottom:6px;}
+.brasa-campaign {flex:none;min-height:0;height:clamp(350px,calc(100svh - 258px),780px);}
+.brasa-campaign-image {inset:0 0 0 22%;}
+.brasa-campaign-image img {object-position:65% 52%;}
+.brasa-campaign:before {background:linear-gradient(90deg,#100906 0%,#100906f2 20%,#100906b0 33%,#10090620 52%,transparent 75%),linear-gradient(0deg,#10090680,transparent 26%);}
+.brasa-campaign-copy {width:43%;padding:24px 0 35px clamp(50px,6vw,120px);}
+.brasa-campaign h1 {font-size:clamp(35px,3.7vw,76px);line-height:1.01;letter-spacing:-.035em;text-wrap:balance;}
+.brasa-campaign-kicker {font-size:clamp(11px,.95vw,15px);margin-bottom:12px;color:#ffb646;}
+.brasa-campaign-subtitle {font-size:clamp(14px,1.05vw,19px);margin:14px 0 20px;max-width:37ch;}
+.brasa-campaign-actions {display:flex;align-items:center;flex-wrap:wrap;gap:10px;}
+.brasa-campaign-cta {padding:12px 20px;border-radius:8px;background:linear-gradient(105deg,#ffba31,#ff651d);}
+.brasa-campaign-secondary {padding:12px 16px;border:1px solid #ffffff55;border-radius:8px;font-size:13px;font-weight:700;background:#170e09aa;}
+.brasa-campaign-price {position:absolute;right:6%;top:8%;display:grid;gap:4px;padding:12px 22px;border:1px solid #ffae43;border-radius:12px;background:#1b0d08dc;box-shadow:0 8px 24px #0005;text-align:center;}
+.brasa-campaign-price span {font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:#ffe1b6;font-weight:700;}
+.brasa-campaign-price strong {font-size:clamp(25px,3vw,52px);color:#ffb13b;line-height:1.1;}
+.brasa-campaign-categories {padding:10px 20px;gap:10px;}
+.brasa-campaign-categories a {padding:9px 17px;}
+.brasa-campaign-footer {padding:7px 16px;font-size:11px;}
+@media(min-width:1024px) and (max-height:800px) {.brasa-campaign {height:calc(100svh - 245px);min-height:320px}.brasa-campaign-copy {padding-top:12px;padding-bottom:25px}.brasa-campaign h1 {font-size:clamp(32px,3.4vw,58px)}}
+@media(max-width:767px) {.brasa-campaign {height:auto;min-height:0}.brasa-campaign-image {inset:auto;height:clamp(230px,55vw,360px)}.brasa-campaign-copy {width:100%;padding:20px 24px}.brasa-campaign:before {background:none}.brasa-campaign-price {top:12px;right:12px;padding:8px 12px}.brasa-campaign-price strong {font-size:25px}.brasa-campaign h1 {font-size:clamp(32px,8vw,50px)}}
+
+/* BRASA catalog: compact dark retail layout, scoped to the menu. */
+.brasa-catalog { background:#100d0b; color:#fff4e3; padding:0 0 32px; }
+.brasa-catalog-inner { max-width:1720px; margin:auto; padding:0 clamp(16px,3vw,54px); }
+.brasa-catalog-heading { display:flex; align-items:center; min-height:112px; padding:18px 0; background:radial-gradient(ellipse at 82% 100%,#77300f55,transparent 54%); }
+.brasa-catalog-title { display:flex; align-items:center; gap:16px; }
+.brasa-catalog-title > svg { color:#ff751e; width:46px; height:46px; flex-shrink:0; }
+.brasa-catalog-title h1 { font-size:clamp(28px,3vw,48px); font-weight:900; font-style:italic; line-height:1.1; }
+.brasa-catalog-title h1 span { color:#ff791f; }
+.brasa-catalog-title p { color:#d8c8ba; font-size:clamp(13px,1.2vw,17px); margin-top:6px; }
+.brasa-catalog-tabs { display:flex; gap:8px; overflow-x:auto; padding:10px 2px; }
+.brasa-catalog-tabs button { display:inline-flex; justify-content:center; align-items:center; gap:7px; background:#19130f; color:#fff4e3; border:1px solid #66412b; border-radius:12px; padding:10px 13px; font-size:13px; min-height:44px; }
+.brasa-catalog-tabs button svg { color:#ff8a28; }
+.brasa-catalog-tabs button[aria-selected="true"] { background:linear-gradient(110deg,#d74b00,#ff811e); border-color:#ffbe68; box-shadow:0 0 14px #ff651d40; color:white; }
+.brasa-catalog-tabs button[aria-selected="true"] svg { color:white; }
+.brasa-catalog-tools { display:flex; align-items:center; flex-wrap:wrap; gap:12px 20px; padding:14px 0 18px; }
+.brasa-catalog-tools > div:first-child { width:min(100%,420px); }
+.brasa-catalog-tools input[type="search"],.brasa-catalog-tools select { color:#fff4e3; background:#211a15; border:1px solid #6b4b36; border-radius:11px; min-height:42px; }
+.brasa-catalog-tools input::placeholder { color:#b5a79a; }
+.brasa-catalog-tools label { color:#fff4e3; font-size:13px; }
+.brasa-catalog-count { margin-left:auto; color:#ff9c42; font-weight:800; font-size:14px; }
+.brasa-catalog-grid { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:16px; }
+.brasa-catalog .brasa-product-card { background:linear-gradient(160deg,#241711,#1a130f); border:1px solid #67442f; border-radius:15px; box-shadow:0 8px 20px #0003; min-width:0; }
+.brasa-catalog .brasa-product-card:hover { border-color:#ff812e; }
+.brasa-catalog .brasa-product-photo { aspect-ratio: 1.55; background:#17100c; }
+.brasa-catalog .brasa-product-photo img { object-position:center; }
+.brasa-catalog .brasa-product-content { padding:12px 14px 14px; }
+.brasa-catalog .brasa-product-content > div:first-child { color:#eab783; font-size:11px; }
+.brasa-catalog .brasa-product-content h3 { color:#fff4e3; font-size:clamp(15px,1.2vw,20px); }
+.brasa-catalog .brasa-product-content > p { color:#d7c9bf; font-size:13px; }
+.brasa-product-badge { display:none; }
+.brasa-catalog .brasa-product-badge { position:absolute; top:10px; left:10px; display:inline-flex; align-items:center; gap:4px; background:#ba251b; color:white; padding:5px 10px; border-radius:999px; font-size:12px; font-weight:800; }
+.brasa-catalog .brasa-product-bottom { display:flex; flex-direction:column; align-items:stretch; gap:8px; margin-top:10px; padding-top:8px; border-color:#ffffff12; }
+.brasa-catalog .brasa-product-bottom > div:first-child > span:first-child { color:#ff922d; font-size:clamp(20px,1.8vw,29px); font-weight:900; }
+.brasa-catalog .brasa-product-actions { display:flex; gap:8px; }
+.brasa-catalog .brasa-product-actions button:first-child { color:#ffab5b; border-color:#815437; height:40px; width:40px; }
+.brasa-catalog .brasa-product-actions button:last-child { flex:1; justify-content:center; min-height:40px; background:linear-gradient(110deg,#ff9839,#ff650c); color:#1c1008; font-size:14px; }
+.brasa-catalog .brasa-product-actions button:last-child:disabled { background:#625b55; color:#eee; }
+@media(max-width:1180px) { .brasa-catalog-grid { grid-template-columns:repeat(3,minmax(0,1fr)); } }
+@media(max-width:850px) { .brasa-catalog-grid { grid-template-columns:repeat(2,minmax(0,1fr)); } .brasa-catalog-heading { min-height:90px; } .brasa-catalog { padding-bottom:80px; } }
+@media(max-width:480px) { .brasa-catalog-grid { grid-template-columns:1fr; } .brasa-catalog-count { margin-left:0; } .brasa-catalog-title > svg {width:30px;height:30px;} }
+
+/* Keep the first catalog row actionable within typical desktop viewports. */
+.brasa-catalog-heading { min-height:0; padding:12px 0; }
+.brasa-catalog-title { gap:10px; }
+.brasa-catalog-title > svg { width:32px; height:32px; }
+.brasa-catalog-title h1 { font-size:clamp(25px,2.15vw,38px); }
+.brasa-catalog-title p { font-size:13px; margin-top:3px; }
+.brasa-catalog-tabs { padding:6px 2px; gap:6px; }
+.brasa-catalog-tabs button { min-height:36px; padding:7px 11px; font-size:12px; }
+.brasa-catalog-tools { padding:8px 0 12px; gap:8px 16px; }
+.brasa-catalog-tools input[type="search"],.brasa-catalog-tools select { min-height:36px; padding-top:6px; padding-bottom:6px; }
+.brasa-catalog-grid { gap:12px; }
+.brasa-catalog .brasa-product-photo { aspect-ratio: auto; height:clamp(132px,22svh,230px); flex-shrink:0; }
+.brasa-catalog .brasa-product-content { padding:9px 12px 12px; }
+.brasa-catalog .brasa-product-content h3 { font-size:clamp(15px,1.1vw,19px); margin-top:4px; }
+.brasa-catalog .brasa-product-content > p { font-size:13px; line-height:1.4; flex:0 0 auto; }
+.brasa-catalog .brasa-product-bottom { margin-top:auto; padding-top:8px; gap:6px; }
+.brasa-catalog .brasa-product-bottom > div:first-child > span:first-child { font-size:clamp(21px,1.6vw,26px); }
+.brasa-catalog .brasa-product-actions button:first-child { height:36px; width:36px; }
+.brasa-catalog .brasa-product-actions button:last-child { min-height:36px; padding:6px 12px; }
+@media(min-width:1024px) and (max-height:850px) {
+  .brasa-catalog .brasa-product-photo { height:clamp(120px,20svh,170px); }
+  .brasa-catalog-heading { padding:9px 0; }
+  .brasa-catalog-title h1 { font-size:30px; }
+}
+@media(max-width:850px) {
+  .brasa-catalog .brasa-product-photo { height:auto; aspect-ratio: 1.65; }
+  .brasa-catalog-tools { align-items:center; }
+}
+
+/* Product configuration and checkout drawer share the storefront palette. */
+.brasa-customizer {background:#1b1410;color:#fff4e3;border:1px solid #765039;max-height:92dvh;max-width:1050px;}
+.brasa-customizer-visual {min-width:0;}
+.brasa-customizer-options {min-height:0;padding:20px;display:flex;flex-direction:column;gap:18px;}
+.brasa-customizer-options > * {margin:0;}
+.brasa-customizer-options section h3,.brasa-customizer-options label,.brasa-customizer-options [class*="text-[#181818]"] {color:#fff4e3;}
+.brasa-customizer-options [class*="text-neutral-"] {color:#d6c2b2;}
+.brasa-customizer-options section button:not(:disabled),.brasa-customizer-options input {background:#241a14;color:#fff4e3;border-color:#70513a;}
+.brasa-customizer-options section button[aria-pressed="true"]:not(:disabled) {background:#59301a;border-color:#ff8a38;}
+.brasa-customizer-options section button[aria-pressed="false"]:not(:disabled) {background:#221913;border-color:#594235;}
+.brasa-customizer-options section button:disabled {background:#201a16;color:#b9aa9c;border-color:#45362c;}
+.brasa-customizer-options section [class*="bg-[#FFF4E3]"] {background:#271b14;border-color:#70513a;}
+.brasa-customizer-footer {background:#21160f;border-color:#765039;color:#fff4e3;padding:12px 20px;}
+.brasa-customizer-footer > div {border-color:#765039;}
+.brasa-customizer-footer > div button:hover {background:#58321b;}
+.brasa-customizer-footer > button {background:linear-gradient(105deg,#ffab40,#ff651d);color:#190e08;min-height:46px;}
+.brasa-customizer-footer > button:disabled {background:#65594e;color:#ddd;}
+@media(min-width:900px) {
+  .brasa-customizer {display:grid;grid-template-columns:40% 60%;grid-template-rows:minmax(0,1fr) auto;height:min(680px,90dvh);}
+  .brasa-customizer-visual {height:100%;grid-column:1;grid-row:1/3;}
+  .brasa-customizer-visual img {object-position:center;}
+  .brasa-customizer-options {grid-column:2;grid-row:1;}
+  .brasa-customizer-footer {grid-column:2;grid-row:2;}
+}
+@media(max-width:600px) {
+  .brasa-customizer-visual {height:clamp(135px,25dvh,220px);}
+  .brasa-customizer-options {padding:14px;}
+  .brasa-customizer-footer {padding:10px;gap:8px;}
+  .brasa-customizer-footer > button {padding:8px;flex-wrap:wrap;gap:4px;}
+}
+.brasa-cart-drawer {background:#1a130f;color:#fff4e3;max-width:460px;}
+.brasa-cart-drawer [class*="text-[#181818]"],.brasa-cart-drawer [class*="text-neutral-"] {color:#efe0d2;}
+.brasa-cart-drawer [class*="bg-white"],.brasa-cart-drawer [class*="bg-neutral-50"],.brasa-cart-drawer [class*="bg-[#FFF4E3]"] {background:#281d16;}
+.brasa-cart-drawer [class*="border-[#181818]"] {border-color:#674a35;}
+.brasa-cart-drawer input {background:#1b130e;color:#fff4e3;}
+.brasa-cart-drawer .brasa-cart-items {padding:14px;min-height:0;}
+.brasa-cart-drawer .brasa-cart-summary {padding:14px 18px;background:#21160f;}
+.brasa-cart-drawer .brasa-cart-summary > div:nth-last-of-type(1) {color:#ffae54;}
+.brasa-cart-drawer .brasa-cart-summary > button {background:linear-gradient(105deg,#ffab40,#ff651d);color:#190e08;}
+.brasa-cart-drawer .brasa-cart-items button:hover {filter:brightness(1.12);}
+.brasa-cart-drawer .brasa-cart-items [class*="text-emerald-"],.brasa-cart-drawer .brasa-cart-summary [class*="text-emerald-"] {color:#86dfab;}
+
+/* Promotions */
+.brasa-promo-feature{position:relative;isolation:isolate;overflow:hidden;border:1px solid #64432f;border-radius:14px;margin:0 0 10px;min-height:154px;display:flex;align-items:center;background:#21130c}
+.brasa-promo-image{position:absolute;inset:0 0 0 35%;height:100%;width:65%;object-fit:cover;object-position:center;z-index:-2}
+.brasa-promo-feature:before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#21130c 8%,#21130ce8 33%,transparent 85%);z-index:-1}
+.brasa-promo-feature>div{padding:16px 24px;max-width:65%}
+.brasa-promo-feature span{color:#ffb45c;font-size:12px;font-weight:800;text-transform:uppercase}
+.brasa-promo-feature h2{font-weight:900;font-size:clamp(22px,2.3vw,38px);line-height:1.1;margin:5px 0}
+.brasa-promo-feature p{color:#e3cebc;font-size:13px}
+.brasa-promo-feature a{display:inline-block;margin-top:9px;color:#ffac55;font-size:13px;font-weight:800;text-decoration:underline;text-underline-offset:4px}
+/* Club Brasa */
+.brasa-loyalty{background:radial-gradient(ellipse at 80% 10%,#6c32174d,transparent 60%),#100d0b;color:#fff4e3;padding:clamp(24px,4vw,60px) 24px;min-height:70vh}
+.brasa-loyalty-inner{max-width:1150px;margin:auto;display:grid;grid-template-columns:1fr 1fr;gap:30px;align-items:center}
+.brasa-loyalty-intro h1{font-size:clamp(40px,6vw,76px);font-weight:900;line-height:1.05;letter-spacing:-.04em}
+.brasa-loyalty-intro h1 span{color:#ff8b2c}
+.brasa-loyalty-intro>p:not(:first-child){color:#ddc9b9;margin:15px 0 24px;max-width:38ch}
+.brasa-membership{border:1px solid #b77b39;border-radius:22px;padding:24px;background:radial-gradient(ellipse at 95% 0%,#a65122,transparent 60%),linear-gradient(130deg,#30190f,#120e0a);box-shadow:0 12px 35px #0007}
+.brasa-membership svg{color:#ffb84f}
+.brasa-membership-level{font-size:30px;font-weight:900;color:#ffbd66;margin-top:20px}
+.brasa-membership-points{display:flex;align-items:baseline;gap:10px;margin-top:10px}
+.brasa-membership-points strong{font-size:42px;font-weight:900}
+.brasa-membership-points span,.brasa-membership>p:last-child{font-size:12px;color:#e0cbb7}
+.brasa-membership-progress{height:7px;background:#ffffff26;border-radius:8px;overflow:hidden;margin:10px 0}
+.brasa-membership-progress span{display:block;background:#ff9833;height:100%;border-radius:8px}
+.brasa-loyalty-tiers{grid-column:1/-1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.brasa-loyalty-tiers article{background:#1e1510;border:1px solid #62432d;border-radius:14px;padding:18px}
+.brasa-loyalty-tiers article[data-active=true]{border-color:#ff9a32;background:#3b2112}
+.brasa-loyalty-tiers svg{color:#ffab4b;margin-bottom:8px}
+.brasa-loyalty-tiers h2{font-size:23px;font-weight:800}
+.brasa-loyalty-tiers small{color:#ffba72}
+.brasa-loyalty-tiers p{font-size:13px;color:#e0cbb7;margin-top:8px}
+/* Order tracking */
+.brasa-tracking{background:#100d0b;color:#fff4e3}
+.brasa-tracking-hero{background:linear-gradient(140deg,#382014,#1c140f);border:1px solid #805333}
+.brasa-tracking-steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:8px}
+.brasa-tracking-steps li{position:relative;min-width:0}
+.brasa-step-number{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;margin:8px 0;background:#ffffff19;font-weight:800}
+.brasa-tracking-steps li[data-status=active]{box-shadow:0 0 18px #ff651d22}
+.brasa-tracking-steps li[data-status=active] .brasa-step-number{background:#ff791f;color:#160d07}
+.brasa-tracking-steps li[data-status=done] .brasa-step-number{background:#24623b;color:#dcffe5}
+.brasa-tracking-panel{background:#211710;border-color:#65432e}
+.brasa-tracking-panel [class*="text-[#181818]"],.brasa-tracking-panel [class*="text-neutral-"],.brasa-tracking-map>h2{color:#f3e0d0}
+.brasa-tracking-panel [class*="text-emerald-"]{color:#9de3b2}
+.brasa-tracking-panel [class*="text-[#B91C1C]"]{color:#ff9c8d}
+.brasa-tracking-panel [class*="bg-[#FFF4E3]"]{background:#44301d}
+.brasa-tracking-panel [class*="border-[#181818]"],.brasa-tracking-panel [class*="divide-[#181818]"]{border-color:#62432e}
+@media(max-width:700px){.brasa-loyalty-inner{grid-template-columns:1fr;gap:18px}.brasa-loyalty-tiers{grid-template-columns:1fr}.brasa-promo-feature>div{max-width:95%;padding:14px}.brasa-promo-feature:before{background:linear-gradient(90deg,#21130cf5,#21130caa)}.brasa-tracking,.brasa-loyalty{padding-bottom:75px}}
+
+.brasa-promotions{min-height:70vh;padding-bottom:24px}
+.brasa-promotions-heading{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:22px 0;background:radial-gradient(ellipse at 65% 0%,#7d361d35,transparent 65%)}
+.brasa-promotions-heading p:first-child{display:flex;align-items:center;gap:7px;color:#ff9b42;font-weight:800;font-size:12px;letter-spacing:.08em}
+.brasa-promotions-heading h1{font-size:clamp(30px,3.2vw,50px);font-weight:900;line-height:1.12;margin:6px 0}
+.brasa-promotions-heading h1 span{color:#ff8529}
+.brasa-promotions-heading p:last-child{font-size:14px;color:#d8c8ba}
+.brasa-promo-section-title{display:flex;align-items:center;gap:12px;font-size:20px;font-weight:800;margin:14px 0 10px}
+.brasa-promo-section-title small{font-size:12px;color:#ffb773;font-weight:600}
+.brasa-promo-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.brasa-coupon-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.brasa-coupon{display:flex;flex-direction:column;gap:8px;padding:15px;border:1px dashed #95603d;border-radius:14px;background:linear-gradient(135deg,#302016,#1b1410)}
+.brasa-coupon>div{display:flex;gap:8px;align-items:center;color:#ffb35e}
+.brasa-coupon strong{font-size:20px}
+.brasa-coupon p,.brasa-coupon small{color:#e0cdbd;font-size:13px}
+.brasa-coupon code{font-weight:800;letter-spacing:.08em;color:#fff4e3}
+.brasa-coupon button{margin-top:auto;background:#ff7b22;color:#1c1008;border-radius:8px;padding:9px;font-size:13px;font-weight:800;cursor:pointer}
+.brasa-coupon button:disabled{background:#463a31;color:#d5c6b7;cursor:not-allowed}
+.brasa-promo-empty{padding:20px;border:1px solid #62432d;border-radius:12px;color:#d5c6b7}
+.brasa-promo-back{display:inline-block;margin-top:18px;color:#ffb15e;font-size:14px;font-weight:700}
+@media(max-width:850px){.brasa-promo-grid,.brasa-coupon-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.brasa-promotions{padding-bottom:80px}}
+@media(max-width:600px){.brasa-promotions-heading{align-items:flex-start;flex-direction:column}.brasa-promo-grid,.brasa-coupon-grid{grid-template-columns:1fr}}
+
+/* Compact promotions only: no full catalog or oversized product cards. */
+.brasa-promotions-heading {padding:10px 0;gap:12px;border-bottom:1px solid #ffffff15;background:none}
+.brasa-promo-title {display:flex;align-items:center;gap:10px;color:#ff8529}
+.brasa-promotions-heading h1 {font-size:clamp(24px,2vw,34px);margin:0;color:#fff4e3}
+.brasa-promotions-heading .brasa-campaign-cta {padding:9px 15px;font-size:13px;box-shadow:none}
+.brasa-promotions .brasa-promo-section-title {font-size:16px;margin:12px 0 8px}
+.brasa-promotions .brasa-promo-grid {gap:12px;grid-template-columns:repeat(3,minmax(0,1fr))}
+.brasa-promotions .brasa-product-card {display:grid;grid-template-columns:38% minmax(0,1fr);align-items:stretch;min-height:180px}
+.brasa-promotions .brasa-product-photo {height:100%;min-height:180px;aspect-ratio:auto}
+.brasa-promotions .brasa-product-content {min-width:0;padding:10px}
+.brasa-promotions .brasa-product-content > p {font-size:12px;line-height:1.35}
+.brasa-promotions .brasa-product-content h3 {font-size:15px;display:block;white-space:normal}
+.brasa-promotions .brasa-product-bottom {padding-top:5px;gap:5px}
+.brasa-promotions .brasa-product-bottom > div:first-child {flex-wrap:wrap;gap:5px}
+.brasa-promotions .brasa-product-bottom > div:first-child > span:first-child {font-size:22px}
+.brasa-promotions .brasa-product-actions button:last-child {font-size:12px;min-height:34px}
+.brasa-promotions .brasa-product-actions button:first-child {width:34px;height:34px}
+.brasa-promotions .brasa-coupon {padding:10px 12px;gap:5px}
+.brasa-promotions .brasa-coupon strong {font-size:18px}
+.brasa-promotions .brasa-coupon p,.brasa-promotions .brasa-coupon small {font-size:12px}
+.brasa-promotions .brasa-coupon button {padding:7px}
+.brasa-promotions .brasa-promo-back {margin-top:10px}
+@media(max-width:1100px){.brasa-promotions .brasa-promo-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:680px){.brasa-promotions .brasa-promo-grid{grid-template-columns:1fr}.brasa-promotions-heading{flex-direction:row;align-items:center;flex-wrap:wrap}.brasa-promotions .brasa-product-card{grid-template-columns:35% minmax(0,1fr)}}
+
+/* Compact branch finder */
+.brasa-locations{background:#100d0b;color:#fff4e3;min-height:70vh;padding:16px 0 24px}
+.brasa-locations-inner{max-width:1600px;margin:auto;padding:0 clamp(16px,3vw,48px)}
+.brasa-locations-heading{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:16px}
+.brasa-locations-heading h1{display:flex;align-items:center;gap:9px;font-size:clamp(24px,2.3vw,38px);font-weight:900;line-height:1.1}
+.brasa-locations-heading h1 svg,.brasa-locations-heading h1 span{color:#ff8529}
+.brasa-locations-heading p{font-size:13px;color:#cdb9a8;margin-top:5px}
+.brasa-location-search{display:flex;align-items:center;gap:8px;background:#211810;border:1px solid #67452e;border-radius:10px;padding:9px 12px;color:#ffad62;width:min(100%,320px)}
+.brasa-location-search input{width:100%;min-width:0;background:transparent;color:#fff4e3;outline:none;font-size:14px}
+.brasa-location-search:focus-within{border-color:#ff8529}
+.brasa-locations-layout{display:grid;grid-template-columns:minmax(300px,36%) minmax(0,1fr);gap:16px;align-items:start}
+.brasa-location-list{display:flex;flex-direction:column;gap:8px;max-height:calc(100dvh - 210px);overflow-y:auto;padding:2px}
+.brasa-location-card{display:grid;grid-template-columns:22px minmax(0,1fr) auto;gap:10px;text-align:left;align-items:start;background:#201610;border:1px solid #50372a;border-radius:11px;padding:12px;cursor:pointer;color:#fff4e3;width:100%}
+.brasa-location-card:hover,.brasa-location-card[aria-pressed=true]{border-color:#ff8529;background:#382015}
+.brasa-location-card>svg{color:#ff8529}
+.brasa-location-card strong{font-size:14px;display:block}
+.brasa-location-card small{display:flex;align-items:center;gap:4px;font-size:12px;color:#d8c3b2;margin-top:4px}
+.brasa-location-time{text-align:right}.brasa-location-time strong{color:#ffad62}.brasa-location-time small{justify-content:flex-end;font-size:11px}
+.brasa-location-map{min-width:0;display:flex;flex-direction:column;gap:10px}
+.brasa-location-map-height{height:clamp(220px,39dvh,420px)}
+.brasa-location-details{border:1px solid #67452e;border-radius:12px;background:#211710;padding:14px;display:flex;flex-direction:column;gap:9px}
+.brasa-location-details h2{font-size:19px;font-weight:800}
+.brasa-location-details p{font-size:13px;color:#d8c3b2}
+.brasa-location-metrics{display:flex;flex-wrap:wrap;gap:8px}
+.brasa-location-metrics>span{display:flex;align-items:center;gap:6px;background:#322217;border-radius:8px;padding:7px 10px;font-size:12px;color:#e5cfbc}
+.brasa-location-metrics strong{color:#ffad62}
+.brasa-location-actions{display:flex;align-items:center;flex-wrap:wrap;gap:14px}
+.brasa-location-actions .brasa-campaign-cta{padding:9px 15px;font-size:13px}
+.brasa-location-actions>a:not(.brasa-campaign-cta){color:#ffad62;font-size:13px;font-weight:700}
+.brasa-location-empty{padding:18px;border:1px solid #67452e;border-radius:12px;color:#d8c3b2}
+@media(max-width:800px){.brasa-locations-layout{grid-template-columns:1fr}.brasa-location-list{max-height:260px}.brasa-locations-heading{flex-wrap:wrap}.brasa-locations{padding-bottom:80px}}
+
+/* Separate business workspace — not the consumer storefront. */
+.brasa-admin{background:#f3f5f8;color:#172033}
+.brasa-admin-sidebar{background:#17202d}
+.brasa-admin-sidebar nav button{font-size:13px;min-height:39px}
+.brasa-admin-sidebar nav button[aria-current=page]{background:#ff651d;color:#fff}
+.brasa-admin-topbar{min-height:58px;padding:10px 22px}
+.brasa-admin-main{max-width:1700px;padding:20px;display:flex;flex-direction:column;gap:16px}
+.brasa-admin-main>*{margin-top:0!important;margin-bottom:0!important}
+.brasa-admin-kpis{gap:12px}
+.brasa-admin-kpis>div{padding:14px;border-color:#e1e6ee;border-radius:12px;box-shadow:0 2px 5px #18233405}
+.brasa-admin-kpis>div>p:nth-child(2){font-family:inherit;letter-spacing:-.025em}
+.brasa-admin-charts{gap:14px}
+.brasa-admin-charts>div{min-width:0;padding:16px;border-color:#e1e6ee}
+.brasa-admin-charts>div>div{height:clamp(150px,23vh,260px)}
+.brasa-admin-activity{display:grid;grid-template-columns:1.35fr 1fr;gap:14px}
+.brasa-admin-panel{background:#fff;border:1px solid #e1e6ee;border-radius:12px;padding:12px 15px;min-width:0}
+.brasa-admin-panel-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:6px}
+.brasa-admin-panel-head h2{font-size:14px;font-weight:800}
+.brasa-admin-panel-head button{font-size:12px;font-weight:700;color:#b7470e;cursor:pointer}
+.brasa-admin-order-row{display:flex;align-items:center;justify-content:space-between;gap:10px;border-top:1px solid #edf0f4;padding:8px 0;font-size:12px}
+.brasa-admin-order-row small{display:block;color:#64748b;font-size:11px;margin-top:2px}
+.brasa-admin-status{background:#f1f5f9;color:#475569;border-radius:6px;padding:4px 7px;font-size:11px}
+.brasa-admin-main table th{background:#f8fafc;color:#475569;font-weight:700}
+.brasa-admin-main table td,.brasa-admin-main table th{padding-top:10px;padding-bottom:10px}
+@media(min-width:1024px){.brasa-admin-sidebar{width:224px;position:sticky;top:0;height:100dvh}.brasa-admin-sidebar nav{overflow-y:auto}.brasa-admin-topbar{position:sticky;top:0;z-index:20}}
+@media(max-width:800px){.brasa-admin-activity{grid-template-columns:1fr}.brasa-admin-main{padding:12px}.brasa-admin-topbar{padding:12px}}

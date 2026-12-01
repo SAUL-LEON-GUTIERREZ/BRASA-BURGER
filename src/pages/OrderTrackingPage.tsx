@@ -12,7 +12,7 @@ export const OrderTrackingPage: React.FC = () => {
   const orders = useAppStore((s) => s.orders);
   const branches = useAppStore((s) => s.branches);
 
-  const order = orders.find((o) => o.id === orderId) || orders[0];
+  const order = orders.find((o) => o.id === orderId);
   const orderBranch = branches.find((b) => b.id === order?.branchId) || branches[0];
 
   if (!order) {
@@ -31,10 +31,10 @@ export const OrderTrackingPage: React.FC = () => {
   const steps = buildOrderTimelineSteps(order);
 
   return (
-    <main className="min-h-screen bg-[#FFF4E3] py-10">
-      <div className="max-w-4xl mx-auto px-4 sm:px-6 space-y-6">
+    <main className="brasa-tracking min-h-screen py-6">
+      <div className="max-w-6xl mx-auto px-4 sm:px-6 space-y-4">
         {/* Status Header */}
-        <section className="bg-[#181818] text-white rounded-2xl p-6 sm:p-8 space-y-5">
+        <section className="brasa-tracking-hero rounded-2xl p-5 sm:p-6 space-y-4">
           <div className="flex flex-wrap items-start justify-between gap-4">
             <div>
               <p className="text-xs font-semibold text-[#FF651D]">Seguimiento en vivo (Simulado)</p>
@@ -60,10 +60,12 @@ export const OrderTrackingPage: React.FC = () => {
               Este pedido fue cancelado en cocina.
             </div>
           ) : (
-            <ol className="grid grid-cols-2 sm:grid-cols-5 lg:grid-cols-6 gap-3 pt-2">
-              {steps.map((step) => (
+            <ol className="brasa-tracking-steps">
+              {steps.map((step, index) => (
                 <li
                   key={step.key}
+                  aria-current={step.active ? "step" : undefined}
+                  data-status={step.active ? "active" : step.completed ? "done" : "pending"}
                   className={`p-3 rounded-xl border text-xs transition-colors ${
                     step.active
                       ? 'border-[#FF651D] bg-[#FF651D]/15 text-white'
@@ -78,7 +80,7 @@ export const OrderTrackingPage: React.FC = () => {
                     </span>
                     {step.completed && <Check className="w-3.5 h-3.5 text-emerald-400" aria-hidden="true" />}
                   </div>
-                  <p className="font-bold leading-snug">{step.label}</p>
+                  <div className="brasa-step-number">{step.completed ? <Check size={18} aria-hidden="true"/> : index + 1}</div><p className="font-bold leading-snug">{step.label}</p>
                 </li>
               ))}
             </ol>
@@ -87,7 +89,7 @@ export const OrderTrackingPage: React.FC = () => {
 
         {/* Details & Receipt */}
         <div className="grid grid-cols-1 md:grid-cols-12 gap-6">
-          <section className="md:col-span-5 bg-white rounded-2xl border border-[#181818]/10 p-6 space-y-4">
+          <section className="brasa-tracking-panel md:col-span-5 bg-white rounded-2xl border border-[#181818]/10 p-6 space-y-4">
             <h2 className="text-base font-bold text-[#181818]">Datos de entrega</h2>
             <div className="space-y-3 text-sm text-neutral-700">
               <div className="flex items-start gap-2.5">
@@ -126,7 +128,7 @@ export const OrderTrackingPage: React.FC = () => {
             </div>
           </section>
 
-          <section className="md:col-span-7 bg-white rounded-2xl border border-[#181818]/10 p-6 space-y-4">
+          <section className="brasa-tracking-panel md:col-span-7 bg-white rounded-2xl border border-[#181818]/10 p-6 space-y-4">
             <div className="flex items-center justify-between">
               <h2 className="text-base font-bold text-[#181818]">Detalle de consumo (Boleta Demo)</h2>
               <span className="font-mono text-xs text-neutral-500">{order.customerName}</span>
@@ -196,7 +198,7 @@ export const OrderTrackingPage: React.FC = () => {
 
         {/* Branch Location Map */}
         {orderBranch && (
-          <section className="space-y-2.5">
+          <section className="brasa-tracking-map space-y-2.5">
             <h2 className="text-base font-bold text-[#181818]">
               Ubicación de la sucursal de despacho: {orderBranch.name}
             </h2>

@@ -44,7 +44,7 @@ export const StoreFooter: React.FC = () => {
                 </Link>
               </li>
               <li>
-                <Link to="/menu?cat=promociones" className="hover:text-[#FF651D] transition-colors">
+                <Link to="/promociones" className="hover:text-[#FF651D] transition-colors">
                   Promociones exclusivas
                 </Link>
               </li>

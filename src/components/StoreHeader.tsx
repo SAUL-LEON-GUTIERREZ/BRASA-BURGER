@@ -1,4 +1,4 @@
-import { ShoppingBag, User, X } from 'lucide-react';
+import { ShoppingBag, User, X, MapPin, Heart, Utensils, Tag } from 'lucide-react';
 import React, { useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { useAppStore } from '../store/useAppStore';
@@ -22,7 +22,8 @@ export const StoreHeader: React.FC = () => {
     ? customers.find((c) => c.id === activeCustomerId)
     : null;
 
-  const isMenuActive = location.pathname === '/menu';
+  const isPromoActive = location.pathname === '/promociones';
+  const isMenuActive = location.pathname === '/menu' && !isPromoActive;
   const isHomeActive = location.pathname === '/';
 
   return (
@@ -45,8 +46,8 @@ export const StoreHeader: React.FC = () => {
       )}
 
       {/* Main 3-Zone Top Bar */}
-      <header className="sticky top-0 z-40 bg-[#181818] text-white border-b border-white/10 shadow-sm">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-8">
+      <header className="sticky top-0 z-40 bg-[#100d0c] text-white border-b border-white/10 shadow-sm">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
           {/* Zone 1: Authentic Brand Logo Lockup */}
           <Link to="/" aria-label="BRASA BURGER Inicio" className="shrink-0">
             <BrasaWordmark />
@@ -55,7 +56,7 @@ export const StoreHeader: React.FC = () => {
           {/* Zone 2: Concise single-line nav links */}
           <nav
             aria-label="Navegación principal"
-            className="hidden md:flex items-center gap-7 text-sm font-semibold text-[#FFF4E3]/80"
+            className="hidden lg:flex items-center gap-4 text-sm font-semibold text-[#FFF4E3]/80"
           >
             <Link
               to="/"
@@ -71,36 +72,11 @@ export const StoreHeader: React.FC = () => {
                 isMenuActive ? 'text-white underline underline-offset-8 decoration-[#FF651D] decoration-2' : ''
               }`}
             >
-              Carta
+              <Utensils className="inline w-4 h-4 text-[#FF651D] mr-1" aria-hidden="true"/> Carta
             </Link>
-            <a
-              href="#promociones"
-              onClick={(e) => {
-                if (!isHomeActive) return;
-                e.preventDefault();
-                document.getElementById('promociones')?.scrollIntoView({ behavior: 'smooth' });
-              }}
-              className="hover:text-white transition-colors whitespace-nowrap shrink-0"
-            >
-              Promociones
-            </a>
-            <a
-              href="#sucursales"
-              onClick={(e) => {
-                if (!isHomeActive) return;
-                e.preventDefault();
-                document.getElementById('sucursales')?.scrollIntoView({ behavior: 'smooth' });
-              }}
-              className="hover:text-white transition-colors whitespace-nowrap shrink-0"
-            >
-              Locales
-            </a>
-            <Link
-              to="/admin"
-              className="hover:text-white transition-colors whitespace-nowrap shrink-0"
-            >
-              Admin Demo
-            </Link>
+            <Link to="/promociones" aria-current={isPromoActive ? "page" : undefined} className={`hover:text-white whitespace-nowrap ${isPromoActive ? "text-white underline underline-offset-8 decoration-[#FF651D] decoration-2" : ""}`}><Tag className="inline w-4 h-4 text-[#FF651D] mr-1" aria-hidden="true"/>Promociones</Link>
+            <Link to="/locales" aria-current={location.pathname === "/locales" ? "page" : undefined} className={`hover:text-white whitespace-nowrap ${location.pathname === "/locales" ? "text-white underline underline-offset-8 decoration-[#FF651D] decoration-2" : ""}`}><MapPin className="inline w-4 h-4 text-[#FF651D] mr-1" aria-hidden="true"/>Locales</Link>
+            <Link to="/club" aria-current={location.pathname === "/club" ? "page" : undefined} className={`hover:text-white whitespace-nowrap ${location.pathname === "/club" ? "text-white underline underline-offset-8 decoration-[#FF651D] decoration-2" : ""}`}><Heart className="inline w-4 h-4 text-[#FF651D] mr-1" aria-hidden="true"/>Club Brasa</Link>
           </nav>
 
           {/* Zone 3: Account + Cart CTA */}
@@ -136,7 +112,7 @@ export const StoreHeader: React.FC = () => {
       {/* Mobile Bottom App Navigation Bar */}
       <nav
         aria-label="Navegación móvil"
-        className="md:hidden fixed bottom-0 inset-x-0 z-40 bg-[#181818] border-t border-white/15 h-14 px-2 flex items-center justify-around text-[11px] font-semibold text-[#FFF4E3]/80"
+        className="lg:hidden fixed bottom-0 inset-x-0 z-40 bg-[#181818] border-t border-white/15 h-14 px-2 flex items-center justify-around text-[11px] font-semibold text-[#FFF4E3]/80"
       >
         <Link to="/" className="flex flex-col items-center justify-center py-1 px-2 hover:text-white">
           Inicio
@@ -151,12 +127,10 @@ export const StoreHeader: React.FC = () => {
         >
           Carrito ({cartCount})
         </button>
-        <Link to="/admin" className="flex flex-col items-center justify-center py-1 px-2 hover:text-white">
-          Admin
+        <Link to="/promociones" className="flex flex-col items-center justify-center py-1 px-2 hover:text-white">
+          Promos
         </Link>
-        <Link to="/kds" className="flex flex-col items-center justify-center py-1 px-2 hover:text-white">
-          Cocina
-        </Link>
+        <Link to="/locales" className="flex flex-col items-center justify-center py-1 px-2 hover:text-white">Locales</Link>
       </nav>
 
       {accountOpen && <AccountModal onClose={() => setAccountOpen(false)} />}

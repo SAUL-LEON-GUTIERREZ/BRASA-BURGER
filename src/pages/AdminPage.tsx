@@ -124,7 +124,8 @@ export const AdminPage: React.FC = () => {
     () => orders.filter((o) => o.status !== 'cancelado').reduce((s, o) => s + o.total, 0),
     [orders]
   );
-  const avgTicket = orders.length > 0 ? liveOrdersRevenue / orders.length : 0;
+  const validOrders = orders.filter(o => o.status !== 'cancelado');
+  const avgTicket = validOrders.length > 0 ? liveOrdersRevenue / validOrders.length : 0;
   const activeKitchenCount = orders.filter((o) =>
     ['recibido', 'confirmado', 'en_preparacion'].includes(o.status)
   ).length;
@@ -289,13 +290,13 @@ export const AdminPage: React.FC = () => {
   ];
 
   return (
-    <div className="min-h-screen bg-[#F5F6F8] text-[#181818] flex flex-col lg:flex-row">
+    <div className="brasa-admin min-h-screen bg-[#F5F6F8] text-[#181818] flex flex-col lg:flex-row">
       {/* Executive Sidebar */}
-      <aside className="w-full lg:w-64 bg-[#181818] text-white flex flex-col shrink-0">
+      <aside className="brasa-admin-sidebar w-full lg:w-64 bg-[#181818] text-white flex flex-col shrink-0">
         <div className="p-5 border-b border-white/10">
-          <BrasaWordmark compact subtitle="ADMIN STUDIO" />
+          <BrasaWordmark compact subtitle="GESTIÓN EMPRESARIAL" />
           <p className="mt-2 text-[11px] text-[#FFF4E3]/70 leading-snug">
-            Modo Demostración · Sin datos reales ni credenciales productivas
+            Entorno administrativo · Demo pública
           </p>
         </div>
 
@@ -310,6 +311,7 @@ export const AdminPage: React.FC = () => {
               <button
                 key={item.id}
                 type="button"
+                aria-current={active ? "page" : undefined}
                 onClick={() => setActiveTab(item.id)}
                 className={`flex items-center gap-2.5 px-3 py-2.5 rounded-lg text-xs font-semibold whitespace-nowrap transition-colors cursor-pointer ${
                   active
@@ -334,7 +336,7 @@ export const AdminPage: React.FC = () => {
           </Link>
           <button
             type="button"
-            onClick={resetDemoState}
+            onClick={() => { if (window.confirm("¿Restablecer todos los datos de demostración? Se perderán los cambios locales.")) resetDemoState(); }}
             className="w-full inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-lg border border-white/15 text-[11px] font-semibold text-neutral-300 hover:text-white cursor-pointer"
           >
             <RotateCcw className="w-3.5 h-3.5" aria-hidden="true" />
@@ -344,9 +346,9 @@ export const AdminPage: React.FC = () => {
       </aside>
 
       {/* Main Executive Workspace */}
-      <div className="flex-1 flex flex-col min-w-0">
+      <div className="brasa-admin-workspace flex-1 flex flex-col min-w-0">
         {/* Top Breadcrumb Bar */}
-        <header className="bg-white border-b border-neutral-200 px-6 py-3.5 flex flex-wrap items-center justify-between gap-4">
+        <header className="brasa-admin-topbar bg-white border-b border-neutral-200 px-6 py-3.5 flex flex-wrap items-center justify-between gap-4">
           <div className="flex items-center gap-3 text-sm">
             <Link
               to="/"
@@ -364,7 +366,7 @@ export const AdminPage: React.FC = () => {
           <div className="flex items-center gap-3">
             <div className="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#FFF4E3] text-[#181818] text-xs font-semibold border border-[#181818]/10">
               <ShieldAlert className="w-3.5 h-3.5 text-[#FF651D]" aria-hidden="true" />
-              <span>Persistencia LocalStorage (Demo Pública)</span>
+              <span>Demo · Datos locales</span>
             </div>
             <button
               type="button"
@@ -377,7 +379,7 @@ export const AdminPage: React.FC = () => {
           </div>
         </header>
 
-        <main className="flex-1 p-6 space-y-6 max-w-7xl w-full mx-auto">
+        <main className="brasa-admin-main flex-1 p-6 space-y-6 max-w-7xl w-full mx-auto">
           {/* 1. DASHBOARD */}
           {activeTab === 'dashboard' && (
             <>
@@ -385,7 +387,7 @@ export const AdminPage: React.FC = () => {
                 <div>
                   <h1 className="text-2xl font-extrabold text-[#181818]">Resumen Ejecutivo</h1>
                   <p className="text-xs text-neutral-500">
-                    Indicadores comerciales combinando pedidos en vivo y serie histórica simulada.
+                    Operación actual y tendencias simuladas.
                   </p>
                 </div>
                 <div className="inline-flex p-1 bg-white rounded-lg border border-neutral-200">
@@ -405,14 +407,14 @@ export const AdminPage: React.FC = () => {
               </div>
 
               {/* KPI Strip */}
-              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+              <div className="brasa-admin-kpis grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
                 <div className="bg-white rounded-xl border border-neutral-200 p-4">
-                  <p className="text-xs text-neutral-500">Ventas registradas en sesión</p>
+                  <p className="text-xs text-neutral-500">Importe de pedidos no cancelados</p>
                   <p className="mt-1 font-mono text-2xl font-extrabold tabular-nums text-[#181818]">
                     {formatPEN(liveOrdersRevenue)}
                   </p>
                   <p className="mt-1 text-xs text-emerald-700 font-semibold">
-                    {orders.length} pedidos totales
+                    {validOrders.length} pedidos no cancelados
                   </p>
                 </div>
                 <div className="bg-white rounded-xl border border-neutral-200 p-4">
@@ -443,7 +445,7 @@ export const AdminPage: React.FC = () => {
               </div>
 
               {/* Charts */}
-              <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
+              <div className="brasa-admin-charts grid grid-cols-1 lg:grid-cols-12 gap-6">
                 <div className="lg:col-span-7 bg-white rounded-xl border border-neutral-200 p-5">
                   <h2 className="text-sm font-bold text-[#181818] mb-4">
                     Evolución de ventas simuladas (S/)
@@ -470,7 +472,7 @@ export const AdminPage: React.FC = () => {
 
                 <div className="lg:col-span-5 bg-white rounded-xl border border-neutral-200 p-5">
                   <h2 className="text-sm font-bold text-[#181818] mb-4">
-                    Proyección por categoría (S/)
+                    Estimación simulada por categoría (S/)
                   </h2>
                   <div className="h-64">
                     <ResponsiveContainer width="100%" height="100%">
@@ -479,11 +481,23 @@ export const AdminPage: React.FC = () => {
                         <XAxis dataKey="name" tick={{ fontSize: 11 }} />
                         <YAxis tick={{ fontSize: 11 }} />
                         <Tooltip />
-                        <Bar dataKey="ingresoEstimado" fill="#181818" radius={[6, 6, 0, 0]} />
+                        <Bar dataKey="ingresoEstimado" fill="#334155" radius={[6, 6, 0, 0]} />
                       </BarChart>
                     </ResponsiveContainer>
                   </div>
                 </div>
+              </div>
+              <div className="brasa-admin-activity">
+                <section className="brasa-admin-panel">
+                  <div className="brasa-admin-panel-head"><h2>Pedidos recientes</h2><button type="button" onClick={()=>setActiveTab('orders')}>Ver pedidos →</button></div>
+                  {orders.slice().sort((a,b)=>Date.parse(b.createdAt)-Date.parse(a.createdAt)).slice(0,4).map(o=><div className="brasa-admin-order-row" key={o.id}><div><strong>{o.orderNumber}</strong><small>{o.branchName}</small></div><span className="brasa-admin-status">{KDS_STATUS_LABELS[o.status]}</span><strong>{formatPEN(o.total)}</strong></div>)}
+                  {!orders.length && <p className="text-xs text-neutral-500">Sin pedidos registrados.</p>}
+                </section>
+                <section className="brasa-admin-panel">
+                  <div className="brasa-admin-panel-head"><h2>Alertas de stock</h2><button type="button" onClick={()=>setActiveTab('inventory')}>Inventario →</button></div>
+                  {inventory.filter(i=>i.stock<=i.minThreshold).slice(0,4).map(i=><div className="brasa-admin-order-row" key={i.id}><div><strong>{i.name}</strong><small>Mínimo: {i.minThreshold} {i.unit}</small></div><strong className="text-red-700">{i.stock} {i.unit}</strong></div>)}
+                  {!lowInventoryCount && <p className="text-xs text-neutral-500">No hay alertas de stock.</p>}
+                </section>
               </div>
             </>
           )}
