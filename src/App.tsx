@@ -14,6 +14,7 @@ import { StoreHeader } from './components/StoreHeader';
 import { ToastNotification } from './components/ToastNotification';
 import { WhatsAppFloatingButton } from './components/WhatsAppFloatingButton';
 import { AdminPage } from './pages/AdminPage';
+import { PromotionsPage } from './pages/PromotionsPage';
 import { CatalogPage } from './pages/CatalogPage';
 import { CheckoutPage } from './pages/CheckoutPage';
 import { HomePage, LocationsPage, LoyaltyPage } from './pages/HomePage';
@@ -56,7 +57,8 @@ const AppShell: React.FC = () => {
       <div className="flex-1">
         <Routes>
           <Route path="/" element={<HomePage />} />
-          <Route path="/menu" element={<CatalogPage />} />
+          <Route path="/menu" element={new URLSearchParams(location.search).get("cat") === "promociones" ? <Navigate to="/promociones" replace /> : <CatalogPage />} />
+          <Route path="/promociones" element={<PromotionsPage />} />
           <Route path="/locales" element={<LocationsPage />} />
           <Route path="/club" element={<LoyaltyPage />} />
           <Route path="/checkout" element={<CheckoutPage />} />
