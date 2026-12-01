@@ -22,7 +22,7 @@ export const StoreHeader: React.FC = () => {
     ? customers.find((c) => c.id === activeCustomerId)
     : null;
 
-  const isPromoActive = location.pathname === '/menu' && new URLSearchParams(location.search).get('cat') === 'promociones';
+  const isPromoActive = location.pathname === '/promociones';
   const isMenuActive = location.pathname === '/menu' && !isPromoActive;
   const isHomeActive = location.pathname === '/';
 
@@ -74,7 +74,7 @@ export const StoreHeader: React.FC = () => {
             >
               <Utensils className="inline w-4 h-4 text-[#FF651D] mr-1" aria-hidden="true"/> Carta
             </Link>
-            <Link to="/menu?cat=promociones" aria-current={isPromoActive ? "page" : undefined} className={`hover:text-white whitespace-nowrap ${isPromoActive ? "text-white underline underline-offset-8 decoration-[#FF651D] decoration-2" : ""}`}><Tag className="inline w-4 h-4 text-[#FF651D] mr-1" aria-hidden="true"/>Promociones</Link>
+            <Link to="/promociones" aria-current={isPromoActive ? "page" : undefined} className={`hover:text-white whitespace-nowrap ${isPromoActive ? "text-white underline underline-offset-8 decoration-[#FF651D] decoration-2" : ""}`}><Tag className="inline w-4 h-4 text-[#FF651D] mr-1" aria-hidden="true"/>Promociones</Link>
             <Link to="/locales" aria-current={location.pathname === "/locales" ? "page" : undefined} className={`hover:text-white whitespace-nowrap ${location.pathname === "/locales" ? "text-white underline underline-offset-8 decoration-[#FF651D] decoration-2" : ""}`}><MapPin className="inline w-4 h-4 text-[#FF651D] mr-1" aria-hidden="true"/>Locales</Link>
             <Link to="/club" aria-current={location.pathname === "/club" ? "page" : undefined} className={`hover:text-white whitespace-nowrap ${location.pathname === "/club" ? "text-white underline underline-offset-8 decoration-[#FF651D] decoration-2" : ""}`}><Heart className="inline w-4 h-4 text-[#FF651D] mr-1" aria-hidden="true"/>Club Brasa</Link>
             <Link
@@ -133,8 +133,8 @@ export const StoreHeader: React.FC = () => {
         >
           Carrito ({cartCount})
         </button>
-        <Link to="/admin" className="flex flex-col items-center justify-center py-1 px-2 hover:text-white">
-          Admin
+        <Link to="/promociones" className="flex flex-col items-center justify-center py-1 px-2 hover:text-white">
+          Promos
         </Link>
         <Link to="/kds" className="flex flex-col items-center justify-center py-1 px-2 hover:text-white">
           Cocina
