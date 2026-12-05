@@ -91,7 +91,7 @@ export const HomePage: React.FC = () => {
   };
 
   return (
-    <main className="bg-[#FFF4E3]">
+    <main className="bg-[#FFF4E3] brasa-home">
       {/* Order Context Bar: Delivery/Pickup + Branch + Smart Search */}
       <section
         aria-label="Configuración de entrega y buscador"
@@ -203,8 +203,8 @@ export const HomePage: React.FC = () => {
 
       {/* Hero Stage: Editorial Copy + Interactive 3D Gourmet Burger Studio */}
       {heroBanner && (
-        <section className="bg-[#181818] text-white border-b border-white/10">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 py-10 lg:py-14 grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
+        <section className="brasa-hero text-white border-b border-white/10">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 py-6 lg:py-8 grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
             <div className="lg:col-span-5 flex flex-col justify-center space-y-5">
               <div className="flex items-center justify-between gap-3">
                 <p className="text-xs font-bold tracking-wider uppercase text-[#FF651D]">
@@ -242,7 +242,7 @@ export const HomePage: React.FC = () => {
                 className="font-extrabold tracking-tight text-white leading-[1.05]"
                 style={{ fontSize: 'clamp(2.25rem, 3.8vw, 3.45rem)', textWrap: 'balance' }}
               >
-                {heroBanner.title}
+                {heroBanner.title.includes("sabor peruano") ? <>{heroBanner.title.split("sabor peruano")[0]}<span className="brasa-hero-accent">{heroBanner.title.slice(heroBanner.title.indexOf("sabor peruano"))}</span></> : heroBanner.title}
               </h1>
               <p className="text-base text-[#FFF4E3]/80 max-w-xl leading-relaxed">
                 {heroBanner.subtitle}
@@ -256,12 +256,13 @@ export const HomePage: React.FC = () => {
                   <span>{heroBanner.ctaLabel}</span>
                   <ArrowRight className="w-4 h-4" aria-hidden="true" />
                 </Link>
-                <a
-                  href="#promociones"
+                <button
+                  type="button"
+                  onClick={() => document.getElementById("promociones")?.scrollIntoView({behavior: "smooth"})}
                   className="inline-flex items-center gap-2 px-5 py-3.5 rounded-xl border border-white/20 text-[#FFF4E3] text-sm font-semibold hover:bg-white/10 transition-colors whitespace-nowrap"
                 >
                   Promociones de hoy
-                </a>
+                </button>
               </div>
 
               <div className="pt-4 border-t border-white/10 grid grid-cols-3 gap-4 text-xs text-[#FFF4E3]/75">
@@ -276,13 +277,13 @@ export const HomePage: React.FC = () => {
                   <p>Sellado al carbón</p>
                 </div>
                 <div>
-                  <p className="font-mono text-base font-bold text-white tabular-nums">6 Sedes</p>
+                  <p className="font-mono text-base font-bold text-white tabular-nums">{activeBranches.length} Sedes</p>
                   <p>Mapa en vivo Lima</p>
                 </div>
               </div>
             </div>
 
-            <div className="lg:col-span-7">
+            <div className="lg:col-span-7 brasa-hero-stage">
               {heroVisualMode === '3d' ? (
                 <ErrorBoundary
                   fallback={
@@ -313,8 +314,19 @@ export const HomePage: React.FC = () => {
         </section>
       )}
 
+      {duoBanner?.active && (
+        <section className="brasa-daily max-w-7xl mx-auto px-4 sm:px-6 py-3">
+          <div className="brasa-daily-inner">
+            <span className="flex items-center gap-2 font-bold text-lg"><Flame className="text-[#FF651D]" aria-hidden="true"/> Promoción del día</span>
+            <span className="font-semibold">{duoBanner.title}</span>
+            <OptimizedImage src={duoBanner.image} alt="" className="h-14 w-28 object-cover rounded-lg"/>
+            <Link to={`/menu?cat=${duoBanner.targetCategory}`} className="rounded-lg border border-[#FF651D] px-4 py-2 font-bold text-white hover:bg-[#FF651D]">{duoBanner.ctaLabel} <span aria-hidden="true">→</span></Link>
+          </div>
+        </section>
+      )}
+
       {/* Visual Categories */}
-      <section aria-label="Categorías de la carta" className="max-w-7xl mx-auto px-4 sm:px-6 pt-12 pb-6">
+      <section aria-label="Categorías de la carta" className="brasa-categories max-w-7xl mx-auto px-4 sm:px-6 pt-2 pb-6">
         <div className="flex items-end justify-between gap-4 mb-6">
           <div>
             <p className="text-xs font-bold uppercase tracking-wider text-[#B91C1C]">Explora por categoría</p>
@@ -330,19 +342,43 @@ export const HomePage: React.FC = () => {
           </Link>
         </div>
 
-        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3">
+        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-2">
           {CATEGORY_DEFINITIONS.map((cat) => (
             <button
               key={cat.id}
               type="button"
               onClick={() => navigate(`/menu?cat=${cat.id}`)}
-              className="group p-4 rounded-xl bg-white border border-[#181818]/10 text-left hover:border-[#FF651D] hover:-translate-y-0.5 transition-all cursor-pointer shadow-xs"
+              className="brasa-category group p-3 rounded-xl text-center transition-all cursor-pointer"
             >
               <p className="text-sm font-bold text-[#181818] group-hover:text-[#FF651D] transition-colors">
                 {cat.label}
               </p>
               <p className="mt-1 text-xs text-neutral-500 line-clamp-2">{cat.description}</p>
             </button>
+          ))}
+        </div>
+      </section>
+
+      {/* Best Sellers */}
+      <section className="brasa-popular max-w-7xl mx-auto px-4 sm:px-6 py-4">
+        <div className="flex items-end justify-between gap-4 mb-6">
+          <div>
+            <p className="text-xs font-bold uppercase tracking-wider text-[#FF651D]">Favoritas de Lima</p>
+            <h2 className="text-2xl sm:text-3xl font-extrabold text-[#181818]">
+              Más populares
+            </h2>
+          </div>
+          <Link
+            to="/menu"
+            className="text-sm font-bold text-[#181818] hover:text-[#FF651D] whitespace-nowrap"
+          >
+            Ver menú completo
+          </Link>
+        </div>
+
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+          {bestSellers.slice(0, 4).map((product) => (
+            <ProductCard key={product.id} product={product} />
           ))}
         </div>
       </section>
@@ -395,30 +431,6 @@ export const HomePage: React.FC = () => {
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
           {promoProducts.map((product) => (
-            <ProductCard key={product.id} product={product} />
-          ))}
-        </div>
-      </section>
-
-      {/* Best Sellers */}
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 py-10">
-        <div className="flex items-end justify-between gap-4 mb-6">
-          <div>
-            <p className="text-xs font-bold uppercase tracking-wider text-[#FF651D]">Favoritas de Lima</p>
-            <h2 className="text-2xl sm:text-3xl font-extrabold text-[#181818]">
-              Las más pedidas a la brasa
-            </h2>
-          </div>
-          <Link
-            to="/menu"
-            className="text-sm font-bold text-[#181818] hover:text-[#FF651D] whitespace-nowrap"
-          >
-            Ver menú completo
-          </Link>
-        </div>
-
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-          {bestSellers.map((product) => (
             <ProductCard key={product.id} product={product} />
           ))}
         </div>
